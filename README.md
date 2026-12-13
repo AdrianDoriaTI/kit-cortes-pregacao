@@ -4,6 +4,11 @@ Transforma a gravação de um culto em vídeos verticais com legenda, conversand
 
 > **Atenção:** leia as seções abaixo antes de usar. Elas explicam o que é cada coisa e como o projeto funciona.
 
+## Veja um exemplo
+[Vídeo de teste: corte "fornalha"](exemplo/video-teste-corte-fornalha.mp4) (49 s), editado neste sistema, mostra o padrão atual: enquadramento no pregador, legenda palavra a palavra e final com a chamada.
+
+É só um exemplo para avaliação: não republique sem autorização da igreja. Música: "Inspired", de Kevin MacLeod (incompetech.com), licença [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/).
+
 ## 1. Começar
 1. Instale o [Claude Code](https://claude.com/claude-code) (precisa de conta paga da Anthropic).
 2. Abra o Claude Code numa pasta vazia e escreva:

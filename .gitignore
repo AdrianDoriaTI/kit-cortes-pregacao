@@ -7,3 +7,4 @@ __pycache__/
 *.mov
 *.mp3
 *.wav
+!exemplo/*.mp4
