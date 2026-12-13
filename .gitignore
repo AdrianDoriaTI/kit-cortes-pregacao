@@ -1,0 +1,9 @@
+midia/**
+!midia/**/
+!midia/**/.gitkeep
+.cache/
+__pycache__/
+*.mp4
+*.mov
+*.mp3
+*.wav

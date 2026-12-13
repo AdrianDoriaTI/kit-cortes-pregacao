@@ -1,0 +1,25 @@
+' Abre o {NOME}: liga o servidor escondido, abre o Edge em modo app e desliga ao fechar a janela.
+Set sh = CreateObject("WScript.Shell")
+Set fs = CreateObject("Scripting.FileSystemObject")
+motor = fs.GetParentFolderName(WScript.ScriptFullName)
+url = "http://localhost:3010"
+Function noAr()
+  On Error Resume Next
+  Set h = CreateObject("MSXML2.ServerXMLHTTP")
+  h.setTimeouts 500, 500, 500, 500
+  h.open "GET", url & "/api/edicoes", False
+  h.send
+  noAr = (Err.Number = 0 And h.status = 200)
+End Function
+Set srv = Nothing
+If Not noAr() Then
+  sh.CurrentDirectory = motor
+  Set srv = sh.Exec("pythonw """ & motor & "\servidor.py""")
+  For i = 1 To 40
+    WScript.Sleep 250
+    If noAr() Then Exit For
+  Next
+End If
+perfil = sh.ExpandEnvironmentStrings("%LOCALAPPDATA%") & "\{NOME}\edge"
+sh.Run "msedge --app=" & url & " --user-data-dir=""" & perfil & """ --no-first-run", 1, True
+If Not srv Is Nothing Then srv.Terminate
