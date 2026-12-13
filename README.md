@@ -66,7 +66,7 @@ Uma tela no estilo CapCut para ajustar na mão ou editar outros vídeos. Vertica
 ## 7. Cuidados
 - Publique só com autorização da igreja e de quem aparece.
 - Confira a legenda: a transcrição erra nomes e referências bíblicas.
-- Use música que você tenha direito de usar.
+- Música: o Claude procura faixas livres de direitos autorais, de preferência sem exigir crédito. Quando exigir, ele entrega o texto para a descrição. Você também pode escolher a sua.
 - O enquadramento não acompanha o pregador sozinho: o Claude olha os quadros e marca as posições.
 
 A fonte Poppins é distribuída sob a licença em `motor/fontes/OFL.txt`.

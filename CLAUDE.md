@@ -15,6 +15,7 @@ Ler `docs/estado-atual.md`. Visual: `docs/estilo-cortes.md` (ler antes de editar
 4. **Tudo editável:** legenda, textos, efeitos, música e enquadramento ficam em campos de `edicoes/<nome>.json`. Nunca gravar texto ou efeito dentro de um vídeo ou imagem. Todo efeito pode ser visto, trocado e removido.
 5. Nunca apagar nem sobrescrever vídeo ou edição sem confirmar. A pessoa pode ter ajustado a edição à mão: ler de novo, mudar só o pedido, somar 1 em `versao`.
 6. Render final só quando a pessoa pedir; para conferir, um quadro.
+7. **Música:** só livre de direitos autorais (no copyright). Priorizar a que nem exige crédito (ex.: Pixabay Music, Biblioteca de Áudio do YouTube no filtro sem atribuição), conferindo a licença da faixa. Se exigir crédito, guardar o texto em `midia/musica/CREDITOS.txt` e entregá-lo junto com o vídeo para a descrição. A pessoa pode escolher a música dela.
 
 ## Fazer um corte
 1. Baixar (se for link): `yt-dlp -f "b[protocol^=m3u8][height<=1080]/bv*[height<=1080]+ba" --merge-output-format mp4 -o midia/videos/culto.mp4 LINK`
