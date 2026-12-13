@@ -182,9 +182,9 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 function mudar(fn){desfazer.push(JSON.stringify(proj));if(desfazer.length>100)desfazer.shift();fn();proj.versao++;salvar();desenhar();if(typeof compor==='function'&&localizar(T))compor();}
 function salvar(){clearTimeout(salvarTimer);$('#status').textContent='salvando…';
  salvarTimer=setTimeout(async()=>{await fetch('/api/edicao?nome='+nomeEd,{method:'POST',body:JSON.stringify(proj)});$('#status').textContent='salvo';},250);}
-async function sincronizar(){if(edit)return; // o Claude edita o mesmo JSON: puxa versões mais novas
+async function sincronizar(){if(edit)return; // o assistente edita o mesmo JSON: puxa versões mais novas
  try{const r=await (await fetch('/api/edicao?nome='+nomeEd)).json();
-  if(r.versao>proj.versao){proj=r;marc.clear();if(typeof sel==='number'&&sel>=proj.clipes.length)sel=null;desenhar();buscar(T);$('#status').textContent='atualizado pelo Claude ✓';}}catch(e){}}
+  if(r.versao>proj.versao){proj=r;marc.clear();if(typeof sel==='number'&&sel>=proj.clipes.length)sel=null;desenhar();buscar(T);$('#status').textContent='atualizado pelo assistente ✓';}}catch(e){}}
 
 // ---------- painel de mídia ----------
 async function carregarMidia(){midia=await (await fetch('/api/midia')).json();desenharLista();}
@@ -445,20 +445,20 @@ function arrastarClipe(ev,i,el){
 }
 
 // ---------- propriedades ----------
-// ---------- tarefas: o que o Claude fez / falta, e sugestões do usuário (ficam no mesmo JSON) ----------
+// ---------- tarefas: o que o assistente fez / falta, e sugestões do usuário (ficam no mesmo JSON) ----------
 let abaDir='props';
 document.querySelectorAll('#abas-dir button').forEach(b=>b.onclick=()=>{abaDir=b.dataset.d;document.querySelectorAll('#abas-dir button').forEach(x=>x.classList.toggle('on',x===b));desenharProps();});
 function desenharTarefas(B){const T_=proj.tarefas||[];
  B.innerHTML=`<h3>Tarefas da edição</h3>${T_.length?'':'<p class="dica">Nada ainda. Escreva uma sugestão abaixo.</p>'}`+
-  T_.map((t,i)=>`<div class="tarefa${t.feito?' feito':''}"><input type="checkbox" data-i="${i}" ${t.feito?'checked':''}><span>${t.texto.replace(/</g,'&lt;')}<small>${t.de==='voce'?'você':'Claude'}</small></span><b class="x" data-x="${i}" title="Remover">×</b></div>`).join('')+
-  `<input id="nova" placeholder="Sugestão para o Claude + Enter">`;
+  T_.map((t,i)=>`<div class="tarefa${t.feito?' feito':''}"><input type="checkbox" data-i="${i}" ${t.feito?'checked':''}><span>${t.texto.replace(/</g,'&lt;')}<small>${t.de==='voce'?'você':'assistente'}</small></span><b class="x" data-x="${i}" title="Remover">×</b></div>`).join('')+
+  `<input id="nova" placeholder="Sugestão para o assistente + Enter">`;
  B.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>mudar(()=>proj.tarefas[+c.dataset.i].feito=c.checked));
  B.querySelectorAll('.x').forEach(x=>x.onclick=()=>mudar(()=>proj.tarefas.splice(+x.dataset.x,1)));
  $('#nova').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){const t=e.target.value.trim();mudar(()=>(proj.tarefas=proj.tarefas||[]).push({texto:t,feito:false,de:'voce'}));}};}
-// ---------- opções que o Claude propõe (ex.: músicas) para o usuário ouvir e aprovar ----------
+// ---------- opções que o assistente propõe (ex.: músicas) para o usuário ouvir e aprovar ----------
 const ouvir=new Audio();let ouvindo=null;
 function desenharOpcoes(B){const O=proj.opcoes||[];
- B.innerHTML=`<h3>Opções do Claude</h3>${O.length?'<p class="dica">▶ para ouvir · Usar para pôr na edição</p>':'<p class="dica">Nenhuma opção pendente.</p>'}`+
+ B.innerHTML=`<h3>Opções do assistente</h3>${O.length?'<p class="dica">▶ para ouvir · Usar para pôr na edição</p>':'<p class="dica">Nenhuma opção pendente.</p>'}`+
   O.map((o,i)=>{const usando=proj.musica?.arquivo===o.arquivo;return `<div class="tarefa"><button data-o="${i}" style="padding:2px 8px">${ouvindo===i?'❚❚':'▶'}</button><span>${o.titulo||o.arquivo}<small>${o.nota||''}</small></span><button data-u="${i}" class="${usando?'':'primario'}" style="margin-left:auto;padding:2px 8px">${usando?'✔ Em uso':'Usar'}</button></div>`;}).join('');
  B.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;pausar();
   if(ouvindo===i){ouvir.pause();ouvindo=null;}else{ouvir.src='/midia/musica/'+encodeURIComponent(O[i].arquivo);ouvir.currentTime=O[i].inicio||0;ouvir.volume=.8;ouvir.play();ouvindo=i;}desenharProps();});

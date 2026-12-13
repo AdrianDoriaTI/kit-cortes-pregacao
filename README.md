@@ -1,6 +1,6 @@
 # Kit de cortes de pregação
 
-Transforma a gravação de um culto em vídeos verticais com legenda, conversando com o Claude Code. Legenda, textos, efeitos, música e enquadramento ficam editáveis.
+Transforma a gravação de um culto em vídeos verticais com legenda, conversando com o Claude Code (Anthropic) ou com o Codex (ChatGPT). Legenda, textos, efeitos, música e enquadramento ficam editáveis.
 
 > **Atenção:** leia as seções abaixo antes de usar. Elas explicam o que é cada coisa e como o projeto funciona.
 
@@ -10,12 +10,36 @@ Transforma a gravação de um culto em vídeos verticais com legenda, conversand
 É só um exemplo para avaliação: não republique sem autorização da igreja. Música: "Inspired", de Kevin MacLeod (incompetech.com), licença [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/).
 
 ## 1. Começar
+Use **um** dos dois assistentes.
+
+### Com o Claude Code
 1. Instale o [Claude Code](https://claude.com/claude-code) (precisa de conta paga da Anthropic).
 2. Abra o Claude Code numa pasta vazia e escreva:
 
    > Acesse https://github.com/AdrianDoriaTI/kit-cortes-pregacao, leia o README e o CLAUDE.md, baixe o projeto, verifique minha máquina e faça a instalação completa. Explique cada passo e peça autorização antes de instalar.
 
 O Claude confere o que já existe no seu computador e instala só o que faltar.
+
+### Com o Codex (ChatGPT)
+1. Precisa de um plano do ChatGPT com Codex (Plus, Pro, Business, Edu ou Enterprise).
+2. Instale o Codex no Windows. No PowerShell:
+
+       powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
+
+   Há também o aplicativo para computador e a extensão do VS Code: https://github.com/openai/codex
+3. Abra o Codex numa pasta vazia, entre com a conta do ChatGPT e escreva:
+
+   > Acesse https://github.com/AdrianDoriaTI/kit-cortes-pregacao, leia o README, o AGENTS.md e o CLAUDE.md, baixe o projeto nesta pasta, verifique minha máquina e faça a instalação completa. Explique cada passo e peça autorização antes de instalar.
+
+4. Depois de baixado, abra o Codex sempre dentro da pasta do projeto, para ele ler o `AGENTS.md`.
+
+Observações do Codex:
+- Use no Windows direto (PowerShell), não no WSL. O Codex recomenda o Windows 11.
+- Ele vai pedir aprovação para instalar programas, usar a internet ou mexer fora da pasta do projeto. Leia o pedido antes de aprovar. Não é preciso liberar acesso total.
+- Se ele disser que não achou a placa de vídeo, peça: "rode nvidia-smi fora do sandbox".
+- Para limpar a conversa: `/new` (ou `/compact` para resumir a atual).
+
+No restante deste guia, onde está "Claude", vale também para o Codex.
 
 ## 2. O que a máquina precisa ter
 
@@ -33,7 +57,7 @@ O Claude confere o que já existe no seu computador e instala só o que faltar.
 
 `powershell -ExecutionPolicy Bypass -File ferramentas\verificar.ps1` mostra o que há e o que falta. `instalar.ps1` instala.
 
-## 3. Como usar com o Claude Code
+## 3. Como usar
 - Coloque o vídeo em `midia/videos/` ou mande o link.
 - Peça em português: "faça um corte sobre tal parte", "a legenda está baixa", "troque esta palavra", "tire o desfoque do final".
 - Antes de gerar, ele mostra a primeira e a última frase e um quadro. O vídeo final só sai quando você pedir.
@@ -43,7 +67,8 @@ O Claude confere o que já existe no seu computador e instala só o que faltar.
 
 | Arquivo ou pasta | O que é |
 |---|---|
-| `CLAUDE.md` | regras que o Claude segue em toda sessão |
+| `CLAUDE.md` | regras que o assistente segue em toda sessão (Claude e Codex) |
+| `AGENTS.md` | entrada do Codex: aponta para o `CLAUDE.md` e traz o que muda nele |
 | `docs/estilo-cortes.md` | o padrão visual dos cortes |
 | `docs/estado-atual.md` | resumo do que foi feito e do próximo passo |
 | `docs/historico.md` | detalhes antigos, lidos só quando necessário |
@@ -58,7 +83,7 @@ Tokens são o consumo do seu plano. Para gastar menos:
 - **token-savior** acha trechos de código sem ler arquivos inteiros: https://github.com/Mibayy/token-savior
 - **Skills** (instruções prontas para uma tarefa): só as que forem úteis, como `humanizer` para textos e legendas.
 - **Documentos curtos:** o Claude lê o estado atual, não o histórico inteiro.
-- **Limpar a conversa:** quando ela estiver grande, o Claude sugere salvar o status. Depois você digita `/clear`.
+- **Limpar a conversa:** quando ela estiver grande, o Claude sugere salvar o status. Depois você digita `/clear` (no Codex, `/new`).
 
 ## 6. Opcional: seu próprio editor de vídeo
 Uma tela no estilo CapCut para ajustar na mão ou editar outros vídeos. Vertical ou horizontal, linha do tempo, legendas e textos, efeitos, e exportação com 30 ou 60 fps, taxa de bits e tamanho estimado. Ele edita os mesmos arquivos que o Claude. Peça "instale o editor" e escolha o nome do seu aplicativo. Detalhes: [opcional/editor/LEIA-ME.md](opcional/editor/LEIA-ME.md).

@@ -9,4 +9,4 @@ $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [En
 $venv = Join-Path $env:LOCALAPPDATA 'edicao-cortes\venv'
 if (-not (Test-Path $venv)) { py -3.13 -m venv $venv }
 & (Join-Path $venv 'Scripts\pip.exe') install faster-whisper nvidia-cublas-cu12 nvidia-cudnn-cu12
-Write-Host 'Pronto. Abra esta pasta no Claude Code.'
+Write-Host 'Pronto. Abra esta pasta no Claude Code ou no Codex.'
