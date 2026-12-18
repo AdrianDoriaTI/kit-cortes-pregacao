@@ -8,3 +8,10 @@ __pycache__/
 *.mp3
 *.wav
 !exemplo/*.mp4
+
+motor/filtros.json
+motor/index.html
+motor/recursos.js
+motor/estilo.css
+motor/modelo-gameplay.json
+motor/abrir.vbs

@@ -30,7 +30,7 @@ header .esp{flex:1}#status{color:var(--sub);font-size:12px}
 #quadro{container-type:inline-size}
 #quadro{overflow:hidden}#quadro video{transform-origin:var(--zx,50%) var(--zy,50%)}
 #legenda{position:absolute;left:4%;right:4%;bottom:22%;text-align:center;font:900 7.5cqw/1.15 "Arial Black",Arial,sans-serif;text-transform:uppercase;color:#fff;-webkit-text-stroke:.35cqw #000;paint-order:stroke;text-shadow:0 .4cqw .6cqw #000a;cursor:ns-resize;touch-action:none}#legenda:empty{display:none}#legenda:hover{outline:1px dashed #fff8}
-#legenda b{color:var(--acento)}
+#legenda b{color:var(--acento)}#legenda span{background:var(--caixa);padding:0 .25em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .txt{position:absolute;pointer-events:none;font:700 3.8cqw/1.3 Arial,sans-serif;color:#fff;white-space:pre;animation:aparece .3s}
 .txt.capitulo{top:6%;left:0;right:0;text-align:center;font-size:3.4cqw;letter-spacing:.5cqw;text-transform:uppercase;opacity:.88;text-shadow:0 .2cqw .4cqw #000}
 .txt.titulo{left:0;right:0;text-align:center;transform:translateY(-50%);font:900 5.4cqw/1.15 'Arial Black',Arial,sans-serif;-webkit-text-stroke:.2cqw #000;paint-order:stroke fill;text-shadow:0 .15cqw .5cqw #000a;animation:tituloIn .9s cubic-bezier(.2,.7,.2,1)}@keyframes tituloIn{from{opacity:0;filter:blur(10px);margin-top:1.2cqw}}.txt.titulo small{display:block;text-transform:uppercase;font:700 2.6cqw Arial,sans-serif;color:#F2C46D;letter-spacing:.4cqw;-webkit-text-stroke:0;margin-top:.5cqw}
@@ -81,7 +81,7 @@ aside{background:var(--painel);border-right:1px solid var(--linha);display:flex;
 #regua span{position:absolute;top:4px;font-size:10px;color:var(--sub);transform:translateX(-50%)}
 #regua i{position:absolute;bottom:0;width:1px;height:6px;background:#444}
 .trilha{height:62px;position:relative;margin:6px 0}.trilha.mus,.trilha.leg{height:30px}
-.bloco-leg{position:absolute;top:0;bottom:0;background:#e0a10030;border:1px solid #e0a10088;border-radius:4px;font-size:10px;padding:7px 4px;overflow:hidden;white-space:nowrap;cursor:pointer}#cabeca.ima{background:var(--sel);box-shadow:0 0 8px var(--sel)}.barra-mus .fade{position:absolute;top:0;bottom:0;pointer-events:none}.barra-mus .alca{position:absolute;top:0;bottom:0;width:8px;cursor:ew-resize}.barra-mus .alca.e{left:0}.barra-mus .alca.d{right:0}.barra-mus:hover .alca{background:#ffffff50}.bloco-leg .alca{position:absolute;top:0;bottom:0;width:7px;cursor:ew-resize}.bloco-leg .alca.e{left:0}.bloco-leg .alca.d{right:0}.bloco-leg:hover .alca{background:#ffffff50}.bloco-leg.sel{border:2px solid var(--sel)}
+.bloco-leg.txtbl{z-index:1}.bloco-leg:not(.txtbl){z-index:2}.bloco-leg{position:absolute;top:0;bottom:0;background:#e0a10030;border:1px solid #e0a10088;border-radius:4px;font-size:10px;padding:7px 4px;overflow:hidden;white-space:nowrap;cursor:pointer}#cabeca.ima{background:var(--sel);box-shadow:0 0 8px var(--sel)}.barra-mus .fade{position:absolute;top:0;bottom:0;pointer-events:none}.barra-mus .alca{position:absolute;top:0;bottom:0;width:8px;cursor:ew-resize}.barra-mus .alca.e{left:0}.barra-mus .alca.d{right:0}.barra-mus:hover .alca{background:#ffffff50}.bloco-leg .alca{position:absolute;top:0;bottom:0;width:7px;cursor:ew-resize}.bloco-leg .alca.e{left:0}.bloco-leg .alca.d{right:0}.bloco-leg:hover .alca{background:#ffffff50}.bloco-leg.sel{border:2px solid var(--sel)}
 #pleg-txt{width:100%;min-height:70px;background:var(--painel2);border:1px solid var(--linha);border-radius:6px;padding:6px 8px;color:var(--txt);font:inherit;resize:vertical}
 .rotulo{z-index:20;cursor:pointer;position:absolute;left:-64px;top:0;bottom:0;width:56px;display:grid;place-items:center;color:var(--sub);font-size:11px;background:var(--painel2);border-radius:6px}
 .clipe{position:absolute;top:0;bottom:0;border-radius:6px;overflow:hidden;background:#264a47 center/auto 100% repeat-x;border:2px solid transparent;cursor:grab}
@@ -99,7 +99,7 @@ aside{background:var(--painel);border-right:1px solid var(--linha);display:flex;
 #exp .caixa{width:420px}#exp label{display:block;margin:10px 0 4px;color:#aaa;font-size:12px}#exp select,#exp input{width:100%;box-sizing:border-box}
 #modal .caixa,#exp .caixa{background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:22px;width:360px}
 .prog{height:8px;background:var(--painel2);border-radius:4px;overflow:hidden;margin:14px 0}.prog div{height:100%;background:var(--acento);width:0}
-#quadro{overflow:hidden}.camada{position:absolute;inset:0;background:#000;z-index:1}#trans{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none}#legenda{z-index:4}#fx{position:absolute;inset:0;z-index:3;pointer-events:none}.bloco-fx{background:#7c5cff40;border-color:#7c5cffaa}.bloco-fx.sel{border-color:var(--sel)}#textos{position:absolute;inset:0;z-index:4;pointer-events:none}
+#quadro{overflow:hidden}.camada{position:absolute;inset:0;background:#000;z-index:1}#trans{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none}#legenda{z-index:4}#gp{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:none;cursor:move;touch-action:none}#fx{position:absolute;inset:0;z-index:3;pointer-events:none}.bloco-fx{background:#7c5cff40;border-color:#7c5cffaa}.bloco-fx.sel{border-color:var(--sel)}#textos{position:absolute;inset:0;z-index:4;pointer-events:none}
 .txt.titulo.destaque{font:1em/1.05 'Segoe UI Black','Segoe UI',sans-serif;-webkit-text-stroke:0;text-transform:uppercase;animation:none;text-shadow:0 .2cqw 1.4cqw #000d}
 .destaque div{white-space:nowrap}.destaque span{display:inline-block;animation:sobe .7s cubic-bezier(.2,.7,.2,1) both}@keyframes sobe{from{opacity:0;filter:blur(10px);transform:translateY(.5em)}}
 .destaque .chave{font-weight:900;font-size:1em}.destaque .apoio,.destaque .ref{font-family:'Segoe UI Semibold','Segoe UI',sans-serif;font-weight:600;font-size:.48em;letter-spacing:.06em;color:#fff}.destaque .ref{font-size:.34em;margin-top:.5em}
@@ -108,25 +108,26 @@ aside{background:var(--painel);border-right:1px solid var(--linha);display:flex;
 .corte{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;z-index:4;border-radius:4px;background:#fff;color:#111;font-size:10px;line-height:18px;text-align:center;cursor:pointer;opacity:.55}.corte:hover{opacity:1}.corte.tem{background:var(--acento);opacity:1}.corte.sel{outline:2px solid var(--sel);opacity:1}
 .grade-trans{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}.grade-trans button{padding:9px 4px}
 </style>
+<link rel="stylesheet" href="/estilo.css">
 </head>
 <body>
 <div id="app">
  <header>
-  <div class="logo">{NOME_DO_APP}</div>
+  <div class="logo">z<b>Doria</b> Studio</div>
   <select id="projeto" title="Abrir projeto"></select><button id="novo" title="Criar um projeto novo">＋ Novo projeto</button>
-  <select id="formato" title="Formato"><option value="16:9">16:9 YouTube</option><option value="9:16">9:16 Shorts</option></select>
+  <select id="formato" title="Formato"><option value="16:9">16:9 YouTube</option><option value="9:16">9:16 Shorts</option><option value="gameplay">Corte de gameplay (9:16)</option></select>
   <span id="status"></span><div class="esp"></div>
   <button id="topopasta" title="Abrir no computador a pasta dos vídeos exportados deste projeto">📂 Vídeos exportados</button><button class="primario" id="exportar">Exportar</button>
  </header>
  <div id="meio">
   <aside>
-   <div class="abas"><button class="on" data-aba="video">Vídeos</button><button data-aba="imagem">Imagens</button><button data-aba="musica">Música</button></div>
+   <div class="abas" id="rail"><button class="on" data-aba="video"><svg viewBox="0 0 24 24"><path d="M4 6h11v12H4zM15 10l5-3v10l-5-3"/></svg>Vídeos</button><button data-aba="imagem"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9h.01"/></svg>Imagens</button><button data-aba="musica"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/></svg>Áudio</button><button data-aba="texto"><svg viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg>Texto</button><button data-aba="legenda"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM7 14h4M14 14h3M7 10.5h2M12 10.5h5"/></svg>Legendas</button><button data-aba="trans"><svg viewBox="0 0 24 24"><path d="M4 5l8 7-8 7zM20 5l-8 7 8 7z"/></svg>Transições</button><button data-aba="efeito"><svg viewBox="0 0 24 24"><path d="M12 3l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2zM19 16v4M17 18h4"/></svg>Efeitos</button><button data-aba="filtro"><svg viewBox="0 0 24 24"><path d="M9 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM15 20a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg>Filtros</button></div>
    <div class="lista" id="lista"></div>
   </aside>
   <div class="div-v" data-v="esq"></div>
   <div id="palco">
-   <div id="tela"><div id="quadro"><div class="camada"><video id="v" playsinline preload="auto"></video><img id="img" alt=""></div><div class="camada" style="visibility:hidden"><video playsinline preload="auto" muted></video><img alt=""></div><div id="trans"></div><div id="fx"></div><div id="legenda"></div><div id="textos"></div></div></div>
-   <div id="controles"><button id="voltar" title="Início">⏮</button><button id="play" title="Play/Pausa (espaço)">▶</button><span id="tempo"><b>00:00.0</b> / 00:00.0</span></div>
+   <div id="tela"><div id="quadro"><div class="camada"><video id="v" playsinline preload="auto"></video><img id="img" alt=""></div><div class="camada" style="visibility:hidden"><video playsinline preload="auto" muted></video><img alt=""></div><canvas id="gp" width="540" height="960" title="Arraste para enquadrar · roda = zoom · Shift+arrastar move a área na tela"></canvas><canvas id="tgl"></canvas><div id="trans"></div><div id="fx"></div><div id="legenda"></div><div id="textos"></div></div></div>
+   <div id="controles"><button id="gpsalvar" hidden title="Os próximos cortes nascem com estas posições">💾 Salvar como meu padrão</button><button id="voltar" title="Início">⏮</button><button id="play" title="Play/Pausa (espaço)">▶</button><span id="tempo"><b>00:00.0</b> / 00:00.0</span></div>
   </div>
   <div class="div-v" data-v="dir"></div>
   <aside id="props"><div class="abas" id="abas-dir"><button class="on" data-d="props">Propriedades</button><button data-d="tarefas">Tarefas</button><button data-d="opcoes">Opções</button></div><div class="corpo" id="corpo"></div></aside>
@@ -146,6 +147,7 @@ aside{background:var(--painel);border-right:1px solid var(--linha);display:flex;
    <div class="trilha" id="t-video"><div class="rotulo">Vídeo</div></div>
    <div class="trilha leg" id="t-efeito"><div class="rotulo">Efeitos</div></div>
    <div class="trilha leg" id="t-legenda"><div class="rotulo">Legenda</div></div>
+   <div class="trilha leg" id="t-texto"><div class="rotulo">Texto</div></div>
    <div class="trilha mus" id="t-musica"><div class="rotulo">Música</div></div>
    <div id="cabeca"></div><div id="marca-drop"></div>
   </div></div>
@@ -182,9 +184,9 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 function mudar(fn){desfazer.push(JSON.stringify(proj));if(desfazer.length>100)desfazer.shift();fn();proj.versao++;salvar();desenhar();if(typeof compor==='function'&&localizar(T))compor();}
 function salvar(){clearTimeout(salvarTimer);$('#status').textContent='salvando…';
  salvarTimer=setTimeout(async()=>{await fetch('/api/edicao?nome='+nomeEd,{method:'POST',body:JSON.stringify(proj)});$('#status').textContent='salvo';},250);}
-async function sincronizar(){if(edit)return; // o assistente edita o mesmo JSON: puxa versões mais novas
+async function sincronizar(){if(edit)return; // o Claude edita o mesmo JSON: puxa versões mais novas
  try{const r=await (await fetch('/api/edicao?nome='+nomeEd)).json();
-  if(r.versao>proj.versao){proj=r;marc.clear();if(typeof sel==='number'&&sel>=proj.clipes.length)sel=null;desenhar();buscar(T);$('#status').textContent='atualizado pelo assistente ✓';}}catch(e){}}
+  if(r.versao>proj.versao){proj=r;marc.clear();if(typeof sel==='number'&&sel>=proj.clipes.length)sel=null;desenhar();buscar(T);$('#status').textContent='atualizado pelo Claude ✓';}}catch(e){}}
 
 // ---------- painel de mídia ----------
 async function carregarMidia(){midia=await (await fetch('/api/midia')).json();desenharLista();}
@@ -205,7 +207,7 @@ function desenharLista(){
    d.innerHTML=`<img loading="lazy" src="/midia/imagem/${encodeURIComponent(m.nome)}"><span class="mais">+</span><div class="nome">${m.nome}</div>`;
    d.onclick=()=>mudar(()=>proj.clipes.push({id:uid(),tipo:'imagem',arquivo:m.nome,ini:0,fim:4,vel:1,mudo:true,vol:1}));L.append(d);});
  }else{
-  if(!midia.musica.length)L.innerHTML='<div class="vazio">Coloque músicas (que você tenha direito de usar) em <b>midia/musica/</b> e recarregue.</div>';
+  if(!midia.musica.length)L.innerHTML='<div class="vazio">Coloque músicas (lo-fi sem direitos) em <b>midia/musica/</b> e recarregue.</div>';
   midia.musica.forEach(m=>{const d=document.createElement('div');const on=proj.musica?.arquivo===m.nome;d.className='item audio'+(on?' on':'');
    d.innerHTML=`<span>${on?'✔':'♪'}</span><div class="nome" style="flex:1;padding:0">${m.nome}</div><span class="dica">${fmt(m.dur)}</span>`;
    d.onclick=()=>mudar(()=>proj.musica=on?null:{arquivo:m.nome,vol:0.3});L.append(d);});
@@ -238,11 +240,13 @@ function desenhar(){
  if(proj.legendas)blocos.forEach((b,k)=>{const e=document.createElement('div');e.className='bloco-leg'+(marcado('leg:'+k)?' sel':'');
   const a=b[0].i,f=Math.max(b[b.length-1].f,a+.3);e.style.left=a*pps+'px';e.style.width=Math.max((f-a)*pps-1,3)+'px';
   e.textContent=b.map(w=>w.p).join(' ');e.insertAdjacentHTML('beforeend','<div class="alca e"></div><div class="alca d"></div>');e.title='Clique para editar · arraste para mover no tempo · puxe as bordas para encurtar/alongar';e.onpointerdown=ev=>{ev.stopPropagation();if(multi(ev))return escolher('leg:'+k,ev);arrastarLeg(ev,k,e,a);};TL.append(e);});
- (proj.textos||[]).forEach((t,k)=>{const e=document.createElement('div');e.className='bloco-leg'+(sel==='txt:'+k?' sel':'');
+ const TX=$('#t-texto');TX.querySelectorAll('.bloco-leg').forEach(e=>e.remove());const fim=[];
+ (proj.textos||[]).forEach((t,k)=>{const e=document.createElement('div');e.className='bloco-leg txtbl'+(sel==='txt:'+k?' sel':'');
+  let ln=fim.findIndex(x=>x<=t.t0+1e-6);if(ln<0){ln=fim.length;fim.push(0);}fim[ln]=t.t1;e.style.top=ln*32+'px';e.style.bottom='auto';e.style.height='30px';
   e.style.left=t.t0*pps+'px';e.style.width=Math.max((t.t1-t.t0)*pps-1,3)+'px';e.textContent=t.texto.replace(/\n/g,' ');e.insertAdjacentHTML('beforeend','<div class="alca e"></div><div class="alca d"></div>');
-  e.title='Clique para editar · arraste para mover · puxe as bordas';e.onpointerdown=ev=>arrastarTexto(ev,k,e);TL.append(e);});
- $('#formato').value=proj.formato||'16:9';$('#tela').style.setProperty('--ar',proj.formato==='9:16'?9/16:16/9);
- desenharProps();cabeca();desenharLista();
+  e.title='Clique para editar · arraste para mover · puxe as bordas';e.onpointerdown=ev=>arrastarTexto(ev,k,e);TX.append(e);});TX.style.height=Math.max(1,fim.length)*32-2+'px';
+ $('#formato').value=proj.modelo||proj.formato||'16:9';$('#gpsalvar').hidden=proj.modelo!=='gameplay';$('#tela').style.setProperty('--ar',proj.formato==='9:16'?9/16:16/9);
+ desenharProps();cabeca();desenharLista();pintarGameplay();
 }
 // ---------- transições: c.trans={tipo,dur} é a entrada do clipe (mesmos nomes do xfade no servidor.py) ----------
 const TRANS={fadeblack:'Apagar e acender',fade:'Esmaecer',dissolve:'Dissolver',fadewhite:'Flash branco',smoothleft:'Varrer suave',wipeleft:'Cortina ←',wiperight:'Cortina →',slideleft:'Deslizar ←',slideup:'Deslizar ↑',circleopen:'Círculo abre',circleclose:'Círculo fecha',zoomin:'Zoom',hblur:'Desfoque',radial:'Relógio',pixelize:'Pixels'};
@@ -253,15 +257,16 @@ const chaveDe=c=>c.id+'|'+c.arquivo+'|'+c.ini;
 function preparar(L,c,off){const img=ehImg(c),alvo=c.ini+off*c.vel;L.chave=chaveDe(c);L.img.style.display=img?'block':'none';L.v.style.visibility=img?'hidden':'';
  if(img){L.v.pause();const s='/midia/imagem/'+encodeURIComponent(c.arquivo);if(!L.img.src.endsWith(s))L.img.src=s;return;}
  const src='/midia/video/'+encodeURIComponent(c.arquivo);if(!L.v.src.endsWith(src))L.v.src=src;L.alvo=alvo;
- if(L.v.readyState>0){if(Math.abs(L.v.currentTime-alvo)>.05)L.v.currentTime=alvo;}else L.v.onloadedmetadata=()=>L.v.currentTime=L.alvo;}
+ const fim=()=>L.v.duration?Math.min(L.alvo,L.v.duration-.04):L.alvo; // o arquivo pode acabar no meio da transição: segura o último quadro
+ if(L.v.readyState>0){if(Math.abs(L.v.currentTime-fim())>.05)L.v.currentTime=fim();}else L.v.onloadedmetadata=()=>L.v.currentTime=fim();}
 const apagao=t=>t&&(t.tipo==='fadeblack'||t.tipo==='fadewhite'); // escurece/clareia metade antes e metade depois do corte
 const durTrans=i=>{const t=i>0&&proj.clipes[i]?.trans;return t?Math.min(t.dur||.6,dur(proj.clipes[i]),dur(proj.clipes[i-1])):0;};
 // camera: [[segundo do vídeo original, centro x 0..1],...] = recorte que preenche o quadro e acompanha a pessoa
-function camDe(c){if(c.camera?.length)return c.camera;return (proj.formato==='9:16'||c.camzoom>1)&&c.tipo!=='imagem'?[[c.ini,.5]]:null;} // 9:16 sempre preenche o quadro (nunca faixas pretas)
+function camDe(c){if(c.camera?.length)return c.camera;return (proj.formato==='9:16'||(c.camzoom||1)!==1||(c.camy??.5)!==.5)&&c.tipo!=='imagem'?[[c.ini,.5]]:null;} // 9:16 sempre preenche o quadro (nunca faixas pretas)
 function camX(c,t){const P=camDe(c);if(t<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(t<=P[i][0]){const a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);}return P[P.length-1][1];}
 function enquadrar(L,c,off){const v=L.v.style;if(!camDe(c)||c.tipo==='imagem'){v.position=v.height=v.width=v.left=v.top=v.maxWidth=v.objectFit='';return;}
  const Z=c.camzoom||1,cy=c.camy??.5,H=L.d.clientHeight,W=L.d.clientWidth,asp=(L.v.videoWidth&&L.v.videoHeight)?L.v.videoWidth/L.v.videoHeight:16/9,w=H*asp*Z,h=H*Z;
- let x=W/2-camX(c,c.ini+off*(c.vel||1))*w,y=H/2-cy*h;x=Math.min(0,Math.max(W-w,x));y=Math.min(0,Math.max(H-h,y));
+ const cx=camX(c,c.ini+off*(c.vel||1));let x=W/2-cx*w,y=H/2-cy*h;x=w>=W?Math.min(0,Math.max(W-w,x)):(W-w)*cx;y=h>=H?Math.min(0,Math.max(H-h,y)):(H-h)*cy;
  v.position='absolute';v.height=h+'px';v.width=w+'px';v.maxWidth='none';v.left=x+'px';v.top=y+'px';v.objectFit='fill';}
 function vestir(L,c,off,s){enquadrar(L,c,off);const z=c.zoom,k=z?z.de+(z.ate-z.de)*Math.min(1,off/dur(c)):1,cor=c.cor;
  L.d.style.transformOrigin=z?`${z.x*100}% ${z.y*100}%`:'';L.d.style.transform=(s.mover||'')+(z?` scale(${k})`:'');
@@ -273,24 +278,16 @@ function compor(){const l=localizar(T),D=$('#trans').style;if(!l){D.opacity=0;re
  if(apagao(t)&&d&&l.off<d/2){op=1-l.off/(d/2);cor=t.tipo==='fadewhite'?'#fff':'#000';}
  else if(apagao(prox?.trans)&&dp&&resta<dp/2){op=1-resta/(dp/2);cor=prox.trans.tipo==='fadewhite'?'#fff':'#000';}
  D.background=cor;D.opacity=op;
- // efeitos que misturam os dois clipes: o anterior continua por cima enquanto sai
- const mistura=d&&!apagao(t)&&l.off<d,e=tras.d.style;e.opacity='';e.clipPath='';e.maskImage='';e.filter='';
- if(mistura){const ant=proj.clipes[i-1],off=dur(ant)+l.off,p=l.off/d,q=p*p*(3-2*p),k=t.tipo;
+ // efeitos que misturam os dois clipes: desenhados em WebGL com as fórmulas do ffmpeg (recursos.js)
+ const mistura=d&&!apagao(t)&&l.off<d;let ant=null,p=0;
+ if(mistura){ant=proj.clipes[i-1];const off=dur(ant)+l.off;p=l.off/d;
   if(tras.chave!==chaveDe(ant))preparar(tras,ant,off);
-  if(!ehImg(ant)){if(!tocando){tras.v.pause();preparar(tras,ant,off);}else if(tras.v.paused)tras.v.play().catch(()=>{});}
-  if(k==='wipeleft')e.clipPath=`inset(0 ${p*100}% 0 0)`;
-  else if(k==='wiperight')e.clipPath=`inset(0 0 0 ${p*100}%)`;
-  else if(k==='smoothleft')e.maskImage=`linear-gradient(to right,#000 ${100-p*140}%,transparent ${140-p*140}%)`;
-  else if(k==='slideleft'){B.mover=`translateX(${-q*100}%)`;F.mover=`translateX(${(1-q)*100}%)`;}
-  else if(k==='slideup'){B.mover=`translateY(${-q*100}%)`;F.mover=`translateY(${(1-q)*100}%)`;}
-  else if(k==='circleopen')e.maskImage=`radial-gradient(circle,transparent ${p*72}%,#000 ${p*72+4}%)`;
-  else if(k==='circleclose')e.clipPath=`circle(${(1-p)*75}%)`;
-  else if(k==='radial')e.maskImage=`conic-gradient(transparent ${p*360}deg,#000 ${p*360}deg)`;
-  else{e.opacity=1-p;if(k==='zoomin')B.mover=`scale(${1+p})`;if(k==='hblur'||k==='pixelize')e.filter=`blur(${p*14}px)`;}
+  if(!ehImg(ant)){if(!tocando){tras.v.pause();preparar(tras,ant,off);}else if(tras.v.paused&&!tras.v.ended)tras.v.play().catch(()=>{});}
   vestir(tras,ant,off,B);}
  else{tras.v.pause();if(prox&&tras.chave!==chaveDe(prox)){preparar(tras,prox,0);vestir(tras,prox,0,{});}}
- e.visibility=mistura?'visible':'hidden';e.zIndex=mistura?2:0;
- frente.d.style.visibility='visible';frente.d.style.zIndex=1;vestir(frente,c,l.off,F);}
+ tras.d.style.visibility='hidden';tras.d.style.zIndex=0;
+ frente.d.style.visibility='visible';frente.d.style.zIndex=1;vestir(frente,c,l.off,F);pintarGameplay();
+ if(mistura&&window.misturar)misturar(t.tipo,p,ant,c);else $('#tgl').style.display='none';}
 let fimPrevia=0;
 function verTrans(i){const c=proj.clipes[i];pausar();buscar(inicio(i)-1);fimPrevia=inicio(i)+(c.trans?.dur||.6)+.8;tocar();}
 function painelTrans(B,i){const c=proj.clipes[i],t=c.trans,d=t?.dur||.6;
@@ -362,12 +359,13 @@ function painelTexto(B,t){const esc=v=>String(v??'').replace(/&/g,'&amp;').repla
   <div class="campo"><label>Linha menor, embaixo (opcional)</label><input id="tsub" value="${esc(t.sub)}"></div>
   <div class="campo linha2"><div><label>Entra (s)</label><input type="number" step="0.1" id="t0" value="${t.t0}"></div><div><label>Sai (s)</label><input type="number" step="0.1" id="t1" value="${t.t1}"></div></div>
   <div class="campo linha2"><div><label>Tamanho</label><input type="number" step="0.2" min="1" id="ttam" value="${t.tam??''}" placeholder="padrão"></div><div><label>Altura (% do topo)</label><input type="number" step="1" min="0" max="95" id="ty" value="${Math.round((t.y??.84)*100)}"></div></div>
+  ${t.tipo==='titulo'?`<div class="campo linha2"><div><label>Fonte</label><select id="tfon"><option value="">Editorial (padrão)</option>${FONTES.map(f=>`<option ${f===t.fonte?'selected':''}>${f}</option>`).join('')}</select></div><div><label>Sombra</label><select id="tbor">${[['','Editorial (padrão)'],['sombra','Sombra suave'],['brilho','Sombra + brilho'],['contorno','Contorno mínimo']].map(([v,n])=>`<option value="${v}" ${(t.borda||'')===v?'selected':''}>${n}</option>`).join('')}</select></div></div>`:''}
   <div class="campo"><label><input type="checkbox" id="tgon" ${t.grad?'checked':''}> Degradê nas letras (cor 1 → cor 2)</label></div>
   <div class="campo linha2"><div><label>Cor 1</label><input type="color" id="tg0" value="${t.grad?.[0]||'#F472B6'}"></div><div><label>Cor 2</label><input type="color" id="tg1" value="${t.grad?.[1]||'#A78BFA'}"></div></div>
   <div class="campo linha2"><button id="tnovo">+ Novo texto</button><button id="tapagar">Apagar texto</button></div>`;
  const por=(id,fn)=>$('#'+id).onchange=e=>mudar(()=>fn(e.target.value));
  por('tx',v=>t.texto=v);por('tsub',v=>v?t.sub=v:delete t.sub);por('t0',v=>t.t0=Math.max(0,Math.min(+v,t.t1-.2)));por('t1',v=>t.t1=Math.max(+v,t.t0+.2));
- por('ttam',v=>+v?t.tam=+v:delete t.tam);por('ty',v=>t.y=+v/100);const gr=()=>{t.grad=[$('#tg0').value,$('#tg1').value];};$('#tgon').onchange=e=>mudar(()=>e.target.checked?gr():delete t.grad);['tg0','tg1'].forEach(id=>$('#'+id).onchange=()=>mudar(gr));$('#tnovo').onclick=()=>novoTexto();$('#tapagar').onclick=apagar;}
+ por('ttam',v=>+v?t.tam=+v:delete t.tam);por('ty',v=>t.y=+v/100);const gr=()=>{t.grad=[$('#tg0').value,$('#tg1').value];};$('#tgon').onchange=e=>mudar(()=>e.target.checked?gr():delete t.grad);['tg0','tg1'].forEach(id=>$('#'+id).onchange=()=>mudar(gr));if($('#tfon')){por('tfon',v=>v?t.fonte=v:delete t.fonte);por('tbor',v=>v?t.borda=v:delete t.borda);}$('#tnovo').onclick=()=>novoTexto();$('#tapagar').onclick=apagar;}
 const FONTES=['Poppins ExtraBold','Arial Black','Impact','Segoe UI Black','Verdana','Trebuchet MS','Comic Sans MS','Georgia'];
 const estilo=()=>({fonte:'Arial Black',tam:3.5,cor:'#22d3c5',...(proj.legendaEstilo||{})});
 // estilo por palavra (t.pal = {índice: {cor, esc, fonte}}); o servidor.py desenha igual na exportação
@@ -413,11 +411,12 @@ function fecharEdicao(){if(!edit)return;const m=lerEdicao(),t=edit.t;edit=null;$
  legenda();}
 document.addEventListener('selectionchange',()=>{const s=getSelection();if(edit&&s.rangeCount&&edit.d.contains(s.anchorNode)&&edit.d.contains(s.focusNode))edit.faixa=s.getRangeAt(0).cloneRange();});
 addEventListener('pointerdown',e=>{if(edit&&!edit.d.contains(e.target)&&!e.target.closest('#barra-txt'))fecharEdicao();},true);
-function legenda(){const L=$('#legenda'),es=estilo();L.style.fontFamily=`"${es.fonte}",Arial,sans-serif`;L.style.fontSize=es.tam+'cqw';L.style.setProperty('--acento',es.cor);{const bd=es.borda;L.style.webkitTextStroke=bd==='sombra'||bd==='brilho'?'0':bd==='contorno'?'.14cqw #000':'';L.style.textShadow=bd==='brilho'?'0 .35cqw 1.1cqw #000c,0 0 1.4cqw #fffa,0 0 3cqw #fff6':bd==='sombra'?'0 .35cqw 1.1cqw #000c,0 0 2.2cqw #0008':bd==='contorno'?'none':'';}L.style.bottom=(1-(proj.legendaY??0.78))*100+'%';const b=proj.legendas&&blocos.find(b=>T>=b[0].i&&T<Math.max(b[b.length-1].f,b[0].i+.3));
+function vestirBorda(e,bd){e.style.webkitTextStroke=bd==='sombra'||bd==='brilho'||bd==='nenhuma'?'0':bd==='contorno'?'.14cqw #000':'';e.style.textShadow=bd==='nenhuma'?'none':bd==='brilho'?'0 .35cqw 1.1cqw #000c,0 0 1.4cqw #fffa,0 0 3cqw #fff6':bd==='sombra'?'0 .35cqw 1.1cqw #000c,0 0 2.2cqw #0008':bd==='contorno'?'none':'';}
+function legenda(){const L=$('#legenda'),es=estilo();L.style.fontFamily=`"${es.fonte}",Arial,sans-serif`;L.style.fontSize=es.tam+'cqw';L.style.setProperty('--acento',es.cor);L.style.paintOrder='stroke fill';if(window.pintarLetras)pintarLetras(L,es,es.txt||'#fff');L.style.setProperty('--caixa',es.borda==='caixa'?es.caixa||'#000':'transparent');L.style.bottom=(1-(proj.legendaY??0.78))*100+'%';const b=proj.legendas&&blocos.find(b=>T>=b[0].i&&T<Math.max(b[b.length-1].f,b[0].i+.3));
  const k=b?b.findIndex((w,j)=>T<(b[j+1]?b[j+1].i:w.f)):-1;  // palavra sendo falada fica em ciano
- const h=b&&es.modo==='palavra'?(k>=0?b[k].p.replace(/</g,'&lt;'):''):b?b.map((w,j)=>{const p=w.p.replace(/</g,'&lt;');return j===k?`<b>${p}</b>`:p;}).join(' '):'';if(L.dataset.h!==h){L.dataset.h=h;L.innerHTML=h;if(es.modo==='palavra'&&h){L.classList.remove('pop');void L.offsetWidth;L.classList.add('pop');}}
+ const h=b&&es.modo==='palavra'?(k>=0?b[k].p.replace(/</g,'&lt;'):''):b?b.map((w,j)=>{const p=w.p.replace(/</g,'&lt;');return j===k&&es.modo!=='fixa'?`<b>${p}</b>`:p;}).join(' '):'';if(L.dataset.h!==h){L.dataset.h=h;L.innerHTML=h?`<span>${h}</span>`:'';if(es.modo==='palavra'&&h){L.classList.remove('pop');void L.offsetWidth;L.classList.add('pop');}}
  const X=$('#textos'),at=(proj.textos||[]).filter(t=>T>=t.t0&&T<t.t1),chave=sel+JSON.stringify(at);
- if(!edit&&X.dataset.k!==chave){X.dataset.k=chave;X.innerHTML='';at.forEach(t=>{const d=document.createElement('div');d.className='txt '+(t.tipo==='destaque'?'titulo destaque':t.tipo||'capitulo');d.textContent=t.texto;if(t.tipo==='destaque'){montarDestaque(d,t);}else if(t.tipo==='titulo'){montarTitulo(d,t);}if(t.tipo==='titulo'&&t.grad){d.style.backgroundImage=`linear-gradient(90deg,${t.grad[0]},${t.grad[1]})`;d.style.webkitBackgroundClip='text';d.style.backgroundClip='text';d.style.color='transparent';d.style.webkitTextStroke='0';d.style.textShadow='none';d.style.filter='drop-shadow(0 .2cqw .6cqw #000b)';}if(t.tipo==='titulo'||t.tipo==='destaque'){const k=proj.textos.indexOf(t);d.style.top=(t.y??.84)*100+'%';d.style.left=(t.x??.5)*100+'%';d.style.fontSize=(t.tam||(t.tipo==='destaque'?7.5:6.2))+'cqw';if(sel==='txt:'+k)d.classList.add('sel');d.onpointerdown=ev=>mexerTexto(ev,k,d);if(t.sub&&t.tipo==='titulo'){const sm=document.createElement('small');sm.textContent=t.sub;if(t.grad){sm.style.color='transparent';sm.style.backgroundImage=`linear-gradient(90deg,${t.grad[0]},${t.grad[1]})`;sm.style.webkitBackgroundClip='text';sm.style.backgroundClip='text';}else if(t.cor)sm.style.color=t.cor;d.append(sm);}}if(t.tipo==='titulo'||t.tipo==='destaque')d.insertAdjacentHTML('beforeend','<i class="no"></i><i class="ne"></i><i class="so"></i><i class="se"></i>');X.append(d);});}
+ if(!edit&&X.dataset.k!==chave){X.dataset.k=chave;X.innerHTML='';at.forEach(t=>{const d=document.createElement('div');d.className='txt '+(t.tipo==='destaque'?'titulo destaque':t.tipo||'capitulo');d.textContent=t.texto;if(t.tipo==='destaque'){montarDestaque(d,t);}else if(t.tipo==='titulo'){montarTitulo(d,t);}if(t.tipo==='titulo'&&t.grad){d.style.backgroundImage=`linear-gradient(90deg,${t.grad[0]},${t.grad[1]})`;d.style.webkitBackgroundClip='text';d.style.backgroundClip='text';d.style.color='transparent';d.style.webkitTextStroke='0';d.style.textShadow='none';d.style.filter='drop-shadow(0 .2cqw .6cqw #000b)';}if(t.tipo==='titulo'||t.tipo==='destaque'){const k=proj.textos.indexOf(t);d.style.top=(t.y??.84)*100+'%';d.style.left=(t.x??.5)*100+'%';d.style.fontSize=(t.tam||(t.tipo==='destaque'?7.5:6.2))+'cqw';if(sel==='txt:'+k)d.classList.add('sel');if(t.tipo==='titulo'&&(t.fonte||t.borda||t.anim))vestirTitulo(d,t);d.onpointerdown=ev=>mexerTexto(ev,k,d);if(t.sub&&t.tipo==='titulo'){const sm=document.createElement('small');sm.textContent=t.sub;if(t.grad){sm.style.color='transparent';sm.style.backgroundImage=`linear-gradient(90deg,${t.grad[0]},${t.grad[1]})`;sm.style.webkitBackgroundClip='text';sm.style.backgroundClip='text';}else if(t.cor)sm.style.color=t.cor;d.append(sm);}}if(t.tipo==='titulo'||t.tipo==='destaque')d.insertAdjacentHTML('beforeend','<i class="no"></i><i class="ne"></i><i class="so"></i><i class="se"></i>');X.append(d);});}
  compor();}
 function cabeca(){legenda();efeitosPrevia();$('#cabeca').style.left=70+T*pps+'px';$('#tempo').innerHTML=`<b>${fmt(T)}</b> / ${fmt(total())}`;}
 function tempoDoMouse(ev){const r=$('#trilhas').getBoundingClientRect();return Math.max(0,(ev.clientX-r.left-70)/pps);}
@@ -445,20 +444,20 @@ function arrastarClipe(ev,i,el){
 }
 
 // ---------- propriedades ----------
-// ---------- tarefas: o que o assistente fez / falta, e sugestões do usuário (ficam no mesmo JSON) ----------
+// ---------- tarefas: o que o Claude fez / falta, e sugestões do usuário (ficam no mesmo JSON) ----------
 let abaDir='props';
 document.querySelectorAll('#abas-dir button').forEach(b=>b.onclick=()=>{abaDir=b.dataset.d;document.querySelectorAll('#abas-dir button').forEach(x=>x.classList.toggle('on',x===b));desenharProps();});
 function desenharTarefas(B){const T_=proj.tarefas||[];
  B.innerHTML=`<h3>Tarefas da edição</h3>${T_.length?'':'<p class="dica">Nada ainda. Escreva uma sugestão abaixo.</p>'}`+
-  T_.map((t,i)=>`<div class="tarefa${t.feito?' feito':''}"><input type="checkbox" data-i="${i}" ${t.feito?'checked':''}><span>${t.texto.replace(/</g,'&lt;')}<small>${t.de==='voce'?'você':'assistente'}</small></span><b class="x" data-x="${i}" title="Remover">×</b></div>`).join('')+
-  `<input id="nova" placeholder="Sugestão para o assistente + Enter">`;
+  T_.map((t,i)=>`<div class="tarefa${t.feito?' feito':''}"><input type="checkbox" data-i="${i}" ${t.feito?'checked':''}><span>${t.texto.replace(/</g,'&lt;')}<small>${t.de==='voce'?'você':'Claude'}</small></span><b class="x" data-x="${i}" title="Remover">×</b></div>`).join('')+
+  `<input id="nova" placeholder="Sugestão para o Claude + Enter">`;
  B.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>mudar(()=>proj.tarefas[+c.dataset.i].feito=c.checked));
  B.querySelectorAll('.x').forEach(x=>x.onclick=()=>mudar(()=>proj.tarefas.splice(+x.dataset.x,1)));
  $('#nova').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){const t=e.target.value.trim();mudar(()=>(proj.tarefas=proj.tarefas||[]).push({texto:t,feito:false,de:'voce'}));}};}
-// ---------- opções que o assistente propõe (ex.: músicas) para o usuário ouvir e aprovar ----------
+// ---------- opções que o Claude propõe (ex.: músicas) para o usuário ouvir e aprovar ----------
 const ouvir=new Audio();let ouvindo=null;
 function desenharOpcoes(B){const O=proj.opcoes||[];
- B.innerHTML=`<h3>Opções do assistente</h3>${O.length?'<p class="dica">▶ para ouvir · Usar para pôr na edição</p>':'<p class="dica">Nenhuma opção pendente.</p>'}`+
+ B.innerHTML=`<h3>Opções do Claude</h3>${O.length?'<p class="dica">▶ para ouvir · Usar para pôr na edição</p>':'<p class="dica">Nenhuma opção pendente.</p>'}`+
   O.map((o,i)=>{const usando=proj.musica?.arquivo===o.arquivo;return `<div class="tarefa"><button data-o="${i}" style="padding:2px 8px">${ouvindo===i?'❚❚':'▶'}</button><span>${o.titulo||o.arquivo}<small>${o.nota||''}</small></span><button data-u="${i}" class="${usando?'':'primario'}" style="margin-left:auto;padding:2px 8px">${usando?'✔ Em uso':'Usar'}</button></div>`;}).join('');
  B.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;pausar();
   if(ouvindo===i){ouvir.pause();ouvindo=null;}else{ouvir.src='/midia/musica/'+encodeURIComponent(O[i].arquivo);ouvir.currentTime=O[i].inicio||0;ouvir.volume=.8;ouvir.play();ouvindo=i;}desenharProps();});
@@ -469,11 +468,12 @@ function desenharProps(){
  if(abaDir==='tarefas')return desenharTarefas(B);
  if(abaDir==='opcoes')return desenharOpcoes(B);
  if(marc.size>1||sel==='legendas')return desenharMassa(B);
+ if(String(sel).startsWith('reg:')&&proj.modelo==='gameplay'&&proj.regioes[+sel.slice(4)])return painelRegiao(B,proj.regioes[+sel.slice(4)]);
  if(String(sel).startsWith('trans:')&&proj.clipes[+sel.slice(6)])return painelTrans(B,+sel.slice(6));
  if(String(sel).startsWith('txt:')&&proj.textos?.[+sel.slice(4)])return painelTexto(B,proj.textos[+sel.slice(4)]);
  if(typeof sel==='string'&&sel.startsWith('leg:')&&blocos[+sel.slice(4)]){const b=blocos[+sel.slice(4)];
   B.innerHTML=`<h3>Legenda</h3><div class="campo"><label>Texto (o que aparece na tela)</label><textarea id="pleg-txt">${b.map(w=>w.p).join(' ').replace(/</g,'&lt;')}</textarea></div>
-  <p class="dica">Corrija palavras ou apague o texto. O áudio não muda. Fonte, tamanho e altura de todas: clique em <b>Legenda</b> à esquerda da trilha.</p><button id="pleg-apagar">Apagar esta legenda</button>`;
+  <p class="dica">Corrija palavras ou apague o texto. O áudio não muda. Fonte, tamanho e altura de todas: clique em <b>Legenda</b> à esquerda da trilha.</p><button id="pleg-estilo">Estilo de todas (fonte, borda, modo)</button> <button id="pleg-apagar">Apagar esta legenda</button>`;
   $('#pleg-txt').onchange=e=>editarLegenda(b,e.target.value);$('#pleg-apagar').onclick=()=>editarLegenda(b,'');return;}
  if(sel==='musica'&&proj.musica){B.innerHTML=`<h3>♪ Música de fundo</h3><div class="campo"><label>${proj.musica.arquivo}</label></div>
   <div class="campo"><label>Volume: <b id="pv">${Math.round(proj.musica.vol*100)}%</b></label><input type="range" min="0" max="1" step="0.05" value="${proj.musica.vol}" id="mv"></div>
@@ -510,17 +510,18 @@ function desenharMassa(B){const ks=[...marc],cl=ks.filter(k=>typeof k==='number'
   <p class="dica">Ctrl/Shift+clique soma ou tira itens. Clique no nome da trilha (Vídeo/Legenda) seleciona todos.</p>`+
   (cl.length?`<div class="campo"><label>Velocidade (todos)</label><select id="mvel"><option value="">—</option>${[0.5,0.75,1,1.25,1.5,2,3,4].map(v=>`<option value="${v}">${v}x</option>`).join('')}</select></div>
   <div class="campo linha2"><button id="mmudo">🔇 Tirar áudio</button><button id="msom">🔊 Ligar áudio</button></div>
-  <div class="campo"><label>Volume (todos): <b id="mvv">100%</b></label><input type="range" min="0" max="2" step="0.05" value="1" id="mvol"></div>`:'')+
+  <div class="campo"><label>Volume (todos): <b id="mvv">${Math.round(cl.reduce((a,c)=>a+c.vol,0)/cl.length*100)}%</b></label><input type="range" min="0" max="2" step="0.05" value="${cl.reduce((a,c)=>a+c.vol,0)/cl.length}" id="mvol"></div>`:'')+
   (lg.length||sel==='legendas'?`<div class="campo"><label>Altura da legenda: <b id="mpy">${Math.round(y*100)}%</b> do topo</label><input type="range" min="0.15" max="0.95" step="0.01" value="${y}" id="mpos"></div>
   <p class="dica">A altura vale para todas as legendas (também dá para arrastar no vídeo).</p>
+  <div class="campo"><label>Mover no tempo (as marcadas juntas) — também com as setas ← → (Shift: 0,5 s · Ctrl: 0,01 s)</label><div class="linha2"><button id="mtm2">◀ 0,5 s</button><button id="mtm1">◀ 0,05 s</button><button id="mtp1">0,05 s ▶</button><button id="mtp2">0,5 s ▶</button></div></div>
   <div class="campo"><label><input type="checkbox" id="mleg" ${proj.legendas?'checked':''}> Legenda automática ligada</label></div>
-  <div class="campo"><label>Mostrar</label><select id="mmod">${[['','Frase (palavra falada em cor)'],['palavra','Uma palavra por vez']].map(([v,n])=>`<option value="${v}"${(estilo().modo||'')===v?' selected':''}>${n}</option>`).join('')}</select></div>
-  <div class="campo"><label>Borda</label><select id="mbor">${[['','Padrão'],['sombra','Sombra suave'],['brilho','Sombra + brilho'],['contorno','Contorno mínimo']].map(([v,n])=>`<option value="${v}" ${(estilo().borda||'')===v?'selected':''}>${n}</option>`).join('')}</select></div>
+  <div class="campo"><label>Mostrar</label><select id="mmod">${[['','Frase (palavra falada em cor)'],['palavra','Uma palavra por vez'],['fixa','Frase fixa (sem destaque)']].map(([v,n])=>`<option value="${v}"${(estilo().modo||'')===v?' selected':''}>${n}</option>`).join('')}</select></div>
+  <div class="campo"><label>Borda</label><select id="mbor">${[['','Padrão'],['sombra','Sombra suave'],['brilho','Sombra + brilho'],['contorno','Contorno mínimo'],['nenhuma','Nenhuma (sem borrão)']].map(([v,n])=>`<option value="${v}" ${(estilo().borda||'')===v?'selected':''}>${n}</option>`).join('')}</select></div>
   <div class="campo"><label>Fonte</label><select id="mfon">${FONTES.map(f=>`<option ${f===estilo().fonte?'selected':''} style="font-family:'${f}'">${f}</option>`).join('')}</select></div>
   <div class="campo"><label>Tamanho: <b id="mtv">${estilo().tam}</b></label><input type="range" min="1.5" max="10" step="0.25" value="${estilo().tam}" id="mtam"></div>
   <div class="campo"><label>Cor da palavra falada</label><input type="color" value="${estilo().cor}" id="mcor"></div>`:'')+
   (cl.length?enqUI(cl)+corUI(cl):'')+(cl.length||lg.length?`<button id="mapagar">Apagar selecionados</button>`:'')+(sel==='legendas'?`<button id="mnovo">+ Novo texto na agulha</button>`:'');
- if(cl.length){enqLigar(cl);corLigar(cl);}if($('#mnovo'))$('#mnovo').onclick=()=>novoTexto();
+ if(cl.length){enqLigar(cl);corLigar(cl);}if($('#mnovo'))$('#mnovo').onclick=()=>novoTexto();[['mtm2',-.5],['mtm1',-.05],['mtp1',.05],['mtp2',.5]].forEach(([id,d])=>{if($('#'+id))$('#'+id).onclick=()=>moverLegs(legsAlvo(),d);});
  const on=(id,ev,fn)=>{const e=$('#'+id);if(e)e[ev]=fn;};
  on('mvel','onchange',e=>e.target.value&&mudar(()=>cl.forEach(c=>c.vel=+e.target.value)));
  on('mmudo','onclick',()=>mudar(()=>cl.forEach(c=>c.mudo=true)));on('msom','onclick',()=>mudar(()=>cl.forEach(c=>c.mudo=false)));
@@ -552,26 +553,29 @@ function arrastarMus(ev,el){ev.stopPropagation();if(multi(ev))return escolher('m
 // enquadramento: zoom (camzoom 1..3), posição vertical (camy) e horizontal (centro x; só quando a câmera não está acompanhando a pessoa)
 function enqUI(cl){const c=cl[0],z=c.camzoom||1,y=c.camy??.5,seg=(c.camera?.length||0)>2,x=c.camera?.length?c.camera[0][1]:.5,
  sl=(id,n,min,max,v,off)=>`<div class="campo"><label>${n}: <b id="${id}v">${(+v).toFixed(2)}</b></label><input type="range" min="${min}" max="${max}" step="0.01" value="${v}" id="${id}" ${off?'disabled':''}></div>`;
- return `<h3 style="margin-top:14px">Enquadramento${cl.length>1?' ('+cl.length+' clipes)':''}</h3>`+sl('ez','Zoom',1,3,z)+sl('ey','Posição vertical (0 topo · 1 base)',0,1,y)+
+ return `<h3 style="margin-top:14px">Enquadramento${cl.length>1?' ('+cl.length+' clipes)':''}</h3>`+sl('ez','Zoom (abaixo de 1 afasta o vídeo)',0.2,3,z)+sl('ey','Posição vertical (0 topo · 1 base)',0,1,y)+
   sl('ex','Posição horizontal (0 esquerda · 1 direita)',0,1,x)+(seg?`<p class="dica">A câmera segue a ação: o controle desloca o caminho inteiro.</p><div class="campo"><button id="efix">Parar de seguir (posição fixa)</button></div>`:'')+
   `<p class="dica">Na prévia: arraste o vídeo para reposicionar e use a roda do mouse para o zoom.</p>`+
-  `<div class="campo"><button id="ereset">Zoom e posição originais</button></div>`;}
+  `<div class="campo"><button id="ereset">Zoom e posição originais</button></div>`+
+  `<div class="campo"><button id="egame">Layout streamer + jogo (câmera em cima, jogo embaixo, todos os clipes)</button></div>`;}
 const lim01=v=>Math.min(1,Math.max(0,v)),deslocar=(P,d)=>P.map(([t,x])=>[t,lim01(x+d)]);
 function porX(c,x){const P=camDe(c)||[[c.ini,.5]];c.camera=deslocar(P,x-P[0][1]);}
 // ajuste direto na prévia (vertical ou clipe já enquadrado): arrastar reposiciona, roda do mouse dá zoom
-const noCursor=()=>{const l=localizar(T),c=l&&proj.clipes[l.i];return c&&c.tipo!=='imagem'&&camDe(c)?c:null;};
+const noCursor=()=>{const l=localizar(T),c=l&&proj.clipes[l.i];return c&&c.tipo!=='imagem'?c:null;};
 $('#quadro').addEventListener('pointerdown',ev=>{const c=noCursor();if(!c||ev.button||ev.target.closest('#legenda,.txt'))return;ev.preventDefault();pausar();
- const x0=ev.clientX,y0=ev.clientY,w=V.offsetWidth,h=V.offsetHeight,P=camDe(c),orig={camera:c.camera,camy:c.camy};let novo=null;
- const mv=e=>{novo={camera:deslocar(P,(x0-e.clientX)/w),camy:lim01((orig.camy??.5)+(y0-e.clientY)/h)};Object.assign(c,novo);compor();};
+ const x0=ev.clientX,y0=ev.clientY,w=V.offsetWidth,h=V.offsetHeight,P=camDe(c)||[[c.ini,.5]],orig={camera:c.camera,camy:c.camy};let novo=null;
+ const Z=c.camzoom||1,asp=(V.videoWidth&&V.videoHeight)?V.videoWidth/V.videoHeight:16/9,vw=h*asp*Z,vh=h*Z;
+ const mv=e=>{const dx=vw>=w?(x0-e.clientX)/vw:(e.clientX-x0)/Math.max(1,w-vw),dy=vh>=h?(y0-e.clientY)/vh:(e.clientY-y0)/Math.max(1,h-vh);novo={camera:deslocar(P,dx),camy:lim01((orig.camy??.5)+dy)};Object.assign(c,novo);compor();};
  addEventListener('pointermove',mv);addEventListener('pointerup',()=>{removeEventListener('pointermove',mv);if(!novo)return;Object.assign(c,orig);mudar(()=>Object.assign(c,novo));},{once:true});});
-$('#quadro').addEventListener('wheel',e=>{const c=noCursor();if(!c)return;e.preventDefault();mudar(()=>c.camzoom=Math.round(Math.min(3,Math.max(1,(c.camzoom||1)-Math.sign(e.deltaY)*.05))*100)/100);},{passive:false});
+$('#quadro').addEventListener('wheel',e=>{const c=noCursor();if(!c)return;e.preventDefault();mudar(()=>c.camzoom=Math.round(Math.min(3,Math.max(.2,(c.camzoom||1)-Math.sign(e.deltaY)*.05))*100)/100);},{passive:false});
 function enqLigar(cl){const seg=(cl[0].camera?.length||0)>2,
  aplicar=k=>mudar(()=>cl.forEach(c=>{if('z' in k)c.camzoom=k.z;if('y' in k)c.camy=k.y;if('x' in k&&c.tipo!=='imagem')porX(c,k.x);if(k.fixo)c.camera=[[c.ini,k.fixo],[c.fim,k.fixo]];}));
  [['ez','z'],['ey','y'],['ex','x']].forEach(([id,k])=>{const e=$('#'+id);if(!e)return;
   e.oninput=()=>{$('#'+id+'v').textContent=(+e.value).toFixed(2);const ant=cl.map(c=>[c.camzoom,c.camy,c.camera]);cl.forEach(c=>{if(k==='z')c.camzoom=+e.value;if(k==='y')c.camy=+e.value;if(k==='x')porX(c,+e.value);});compor();cl.forEach((c,i)=>{[c.camzoom,c.camy,c.camera]=ant[i];});};
   e.onchange=()=>aplicar({[k]:+e.value});});
  if($('#efix'))$('#efix').onclick=()=>{if(confirm('Fixar o horizontal? O acompanhamento automático dos clipes será desligado.'))aplicar({fixo:cl[0].camera[0][1]});};
- $('#ereset').onclick=()=>mudar(()=>cl.forEach(c=>{c.camzoom=1;c.camy=.5;}));}
+ $('#egame').onclick=()=>{if(confirm('Aplicar o layout de gameplay (câmera do streamer + jogo) em todo o projeto?')){cl.forEach(c=>{delete c.camera;delete c.camy;delete c.camzoom;});aplicarModelo();}};
+ $('#ereset').onclick=()=>mudar(()=>cl.forEach(c=>{c.camzoom=1;c.camy=.5;if(c.tipo!=='imagem')delete c.camera;}));}
 
 // cor: b = brilho (-0.3..0.3, soma), c = contraste, s = saturação (1 = original). Filtros salvos ficam em editor/filtros.json (valem para todos os projetos)
 const PRONTOS={'Original':{b:0,c:1,s:1},'Vivo':{b:.03,c:1.1,s:1.35},'Cinema':{b:-.03,c:1.15,s:.8},'Claro':{b:.08,c:1.05,s:1.1},'Preto e branco':{b:0,c:1.1,s:0}};
@@ -583,12 +587,13 @@ function corLigar(cl){const ler=()=>({b:+$('#cb').value,c:+$('#cc').value,s:+$('
  ['cb','cc','cs'].forEach(id=>{$('#'+id).oninput=e=>{$('#'+id+'v').textContent=(+e.target.value).toFixed(2);const k=ler();frente.v.style.filter=frente.img.style.filter=`brightness(${1+k.b}) contrast(${k.c}) saturate(${k.s})`;};$('#'+id).onchange=()=>aplicar(ler());});
  $('#cfil').onchange=e=>{const k={...PRONTOS,...meus}[e.target.value];if(k)aplicar(k);};
  const gravar=()=>fetch('/api/filtros',{method:'POST',body:JSON.stringify(meus)});
- $('#csal').onclick=()=>{const n=(prompt('Nome do filtro (ex.: Culto à noite):')||'').trim();if(!n)return;if(PRONTOS[n])return alert('Esse nome é de um filtro pronto.');meus[n]=ler();gravar();desenharProps();};
+ $('#csal').onclick=()=>{const n=(prompt('Nome do filtro (ex.: Review setup):')||'').trim();if(!n)return;if(PRONTOS[n])return alert('Esse nome é de um filtro pronto.');meus[n]=ler();gravar();desenharProps();};
  $('#capa').onclick=()=>{const n=$('#cfil').value;if(!meus[n])return alert('Escolha no menu um filtro que você salvou.');if(confirm('Apagar o filtro "'+n+'"?')){delete meus[n];gravar();desenharProps();}};}
 
 // ---------- player: toca os clipes em sequência num único <video> ----------
 function localizar(t){for(let i=0;i<proj.clipes.length;i++){const d=dur(proj.clipes[i]);if(t<inicio(i)+d-1e-3)return {i,off:t-inicio(i)};}return null;}
 let atual=-1;
+CAMADAS.forEach(L=>L.v.addEventListener('seeked',()=>{if(!tocando)compor();}));
 CAMADAS.forEach(L=>L.v.onerror=()=>{$('#status').textContent='⚠ não achei o arquivo de um clipe em midia/videos';});
 function carregar(i,off){const c=proj.clipes[i],a=proj.clipes[i-1];
  // corte que só continua o mesmo trecho (ex.: dividido para dar zoom): segue no mesmo player, sem reposicionar
@@ -657,6 +662,10 @@ function inserirBloco(b,a,f){const a0=b[0].i,f0=b[b.length-1].f,e=(f-a)/Math.max
  mex.forEach(L=>L.sort((x,y)=>x.i-y.i));return pos;}
 function tirarBloco(b){const k=blocos.indexOf(b),nb=blocos[k+1];if(nb)nb[0].o.q=true;
  Object.values(proj.transcricoes||{}).forEach(L=>b.forEach(w=>{const n=L.indexOf(w.o);if(n>=0)L.splice(n,1);}));}
+// desloca legendas no tempo da edição (todas as marcadas, ou todas se a trilha inteira está selecionada); vale a mesma distância para todas
+function legsAlvo(){const ks=[...marc].filter(k=>typeof k==='string'&&k.startsWith('leg:')&&blocos[+k.slice(4)]).map(k=>+k.slice(4));if(!ks.length&&typeof sel==='string'&&sel.startsWith('leg:')&&blocos[+sel.slice(4)])ks.push(+sel.slice(4));if(sel==='legendas')return blocos.map((_,k)=>k);return ks;}
+function moverLegs(ks,d){const ws=ks.flatMap(k=>blocos[k]).map(w=>{const n=proj.clipes.findIndex((c,j)=>w.i>=inicio(j)-1e-6&&w.i<inicio(j)+dur(c)+1e-6);return [w.o,(proj.clipes[Math.max(0,n)]?.vel||1)];});
+ mudar(()=>ws.forEach(([o,v])=>{o.i=+(o.i+d*v).toFixed(3);o.f=+(o.f+d*v).toFixed(3);}));}
 function irPara(a){buscar(a+.01);const R=$('#rolagem'),x=a*pps;if(x<R.scrollLeft||x>R.scrollLeft+R.clientWidth-120)R.scrollLeft=Math.max(0,x-120);}
 $('#duplicar').onclick=duplicar;
 $('#dividir').onclick=dividir;$('#apagar').onclick=apagar;$('#mudo').onclick=alternarMudo;$('#desfazer').onclick=voltarUm;
@@ -668,12 +677,59 @@ $('#rolagem').addEventListener('wheel',e=>{const R=$('#rolagem');
  if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();R.scrollLeft+=e.shiftKey?e.deltaY:e.deltaX;return;}
  e.preventDefault();const t=tempoDoMouse(e),x=e.clientX-R.getBoundingClientRect().left;
  pps=Math.max(2,Math.min(300,pps*(e.deltaY<0?1.15:1/1.15)));$('#zoom').value=pps;desenhar();R.scrollLeft=70+t*pps-x;},{passive:false});
-$('#formato').onchange=e=>mudar(()=>proj.formato=e.target.value);
+// ---------- modelo "Corte de gameplay": regiões do vídeo original desenhadas num canvas (mesma conta do servidor.py) ----------
+const GP=$('#gp');
+function recorte(r,v){const W=v.videoWidth,H=v.videoHeight;let w=Math.min(r.larg*W,W),h=w*r.alt/1080;if(h>H){w*=H/h;h=H;}
+ return [Math.max(0,Math.min(W-w,r.cx*W-w/2)),Math.max(0,Math.min(H-h,r.cy*H-h/2)),w,h];}
+function pintarGameplay(){const liga=proj.modelo==='gameplay'&&!ehImg(proj.clipes[atual]||{tipo:'imagem'});GP.style.display=liga?'block':'none';if(!liga)return;
+ const v=frente.v;v.onseeked=v.onloadeddata=pintarGameplay;if(v.readyState<2)return;
+ const g=GP.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,540,960);proj.regioes.forEach(r=>{const k=r.cor;g.filter=k?`brightness(${1+k.b}) contrast(${k.c}) saturate(${k.s})`:'none';g.drawImage(v,...recorte(r,v),0,r.topo/2,540,r.alt/2);});g.filter='none';
+ const r=String(sel).startsWith('reg:')&&proj.regioes[+sel.slice(4)];if(r)guias(g,r);}
+// guias da área selecionada (só na prévia): contorno, meio da tela e meio da área; verde = enquadramento centralizado
+function guias(g,r){const y=r.topo/2,h=r.alt/2,risco=(x1,y1,x2,y2,c)=>{g.strokeStyle=c;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();},cor=c=>Math.abs(c-.5)<.005?'#3dff7a':'#ffd84d';
+ g.lineWidth=2;g.setLineDash([]);g.strokeStyle='#22d3c5';g.strokeRect(1,y+1,538,h-2);g.setLineDash([8,6]);risco(270,0,270,960,cor(r.cx));risco(0,y+h/2,540,y+h/2,cor(r.cy));g.setLineDash([]);}
+const regiaoEm=e=>{const Q=GP.getBoundingClientRect(),y=(e.clientY-Q.top)/Q.height*1920;return [...proj.regioes].reverse().find(r=>y>=r.topo&&y<=r.topo+r.alt);};
+GP.onpointerdown=ev=>{ev.stopPropagation();ev.preventDefault();const r=regiaoEm(ev),v=frente.v;if(!r||ev.button||!v.videoWidth)return;pausar();
+ sel='reg:'+proj.regioes.indexOf(r);marc.clear();desenhar();
+ const antes=JSON.stringify(r),k=1080/GP.getBoundingClientRect().width,[x,y,w,h]=recorte(r,v),topo=r.topo;
+ const mv=e=>{const dx=(e.clientX-ev.clientX)*k,dy=(e.clientY-ev.clientY)*k;
+  if(ev.shiftKey)r.topo=Math.round(Math.max(0,Math.min(1920-r.alt,topo+dy)));
+  else{r.cx=+((Math.max(0,Math.min(v.videoWidth-w,x-dx*w/1080))+w/2)/v.videoWidth).toFixed(4);r.cy=+((Math.max(0,Math.min(v.videoHeight-h,y-dy*w/1080))+h/2)/v.videoHeight).toFixed(4);if(Math.abs(r.cx-.5)<.012)r.cx=.5;if(Math.abs(r.cy-.5)<.012)r.cy=.5;} // gruda no meio
+  pintarGameplay();};
+ addEventListener('pointermove',mv);addEventListener('pointerup',()=>{removeEventListener('pointermove',mv);const novo={...r};Object.assign(r,JSON.parse(antes));if(JSON.stringify(novo)!==antes)mudar(()=>Object.assign(r,novo));},{once:true});};
+// painel da área (câmera ou jogo): zoom, qual parte do vídeo aparece, tamanho e altura na tela, cor
+function painelRegiao(B,r){const v=frente.v,W=v.videoWidth||1920,H=v.videoHeight||1080,max=Math.min(1,H*1080/r.alt/W),[x,y,w,h]=recorte(r,v.videoWidth?v:{videoWidth:W,videoHeight:H}),
+ px=W-w>1?x/(W-w):.5,py=H-h>1?y/(H-h):.5,k=r.cor||PRONTOS.Original,todos={...PRONTOS,...meus},
+ sl=(id,n,min,mx,val,passo,off)=>`<div class="campo"><label>${n}</label><div style="display:flex;gap:6px"><input type="range" style="flex:1;min-width:0" id="${id}" min="${min}" max="${mx}" step="${passo}" value="${val}" ${off?'disabled':''}><input type="number" style="width:72px" id="${id}n" min="${min}" max="${mx}" step="${passo}" value="${val}" ${off?'disabled':''}></div></div>`,n=v=>Math.round(v*1000)/10;
+ B.innerHTML=`<h3>${r.nome==='camera'?'Vídeo do streamer':'Vídeo do jogo'}</h3>`+sl('rz','Zoom (%) · 100 = o máximo de imagem que cabe',100,800,Math.round(Math.max(1,max/Math.min(r.larg,max))*100),1)+
+  sl('rx','Parte mostrada: horizontal (50 = meio)',0,100,n(px),.1,W-w<=1)+sl('ry','Parte mostrada: vertical (50 = meio)',0,100,n(py),.1,H-h<=1)+
+  `<div class="campo linha2"><button id="rch">Centralizar ↔</button><button id="rcv">Centralizar ↕</button></div><h3 style="margin-top:14px">Lugar na tela</h3>`+
+  sl('rt','Posição (0 = topo)',0,1920-r.alt,r.topo,1)+sl('ra','Altura da área (menor = cabe mais largura no zoom 100)',100,1920,r.alt,2)+`<div class="campo"><button id="rmeio">Pôr a área no meio da tela</button></div>`+
+  `<h3 style="margin-top:14px">Cor</h3><div class="campo"><label>Filtro pronto</label><select id="rfil"><option value="">—</option>${Object.keys(todos).map(n=>`<option>${n.replace(/</g,'&lt;')}</option>`).join('')}</select></div>`+
+  sl('rb','Brilho',-.3,.3,k.b,.01)+sl('rc','Contraste',.5,1.5,k.c,.01)+sl('rs','Saturação',0,2,k.s,.01)+
+  `<p class="dica">Na prévia: arraste para escolher a parte do vídeo, roda do mouse = zoom, Shift+arrastar = mover a área.</p>`;
+ const centro=(eixo,p)=>{const[,,w,h]=recorte(r,{videoWidth:W,videoHeight:H}),T_=eixo==='cx'?W:H,l=eixo==='cx'?w:h;r[eixo]=+((p*(T_-l)+l/2)/T_).toFixed(4);},
+  cores=(c,val)=>{const c_={...(r.cor||PRONTOS.Original),[c]:val};if(c_.b===0&&c_.c===1&&c_.s===1)delete r.cor;else r.cor=c_;},
+  muda={rz:z=>r.larg=+(max*100/z).toFixed(4),rx:p=>centro('cx',p/100),ry:p=>centro('cy',p/100),rt:t=>r.topo=Math.round(Math.max(0,Math.min(1920-r.alt,t))),
+   ra:a=>{const meio=r.topo+r.alt/2;r.alt=Math.round(Math.max(100,Math.min(1920,a)));r.topo=Math.round(Math.max(0,Math.min(1920-r.alt,meio-r.alt/2)));},rb:x=>cores('b',x),rc:x=>cores('c',x),rs:x=>cores('s',x)};
+ Object.entries(muda).forEach(([id,fn])=>{const e=$('#'+id),num=$('#'+id+'n'),aplicar=val=>mudar(()=>fn(+val));
+  e.oninput=()=>{num.value=e.value;const ant={...r};fn(+e.value);pintarGameplay();for(const c in r)delete r[c];Object.assign(r,ant);};
+  e.onchange=()=>aplicar(e.value);num.onchange=()=>num.value!==''&&aplicar(num.value);});
+ $('#rch').onclick=()=>mudar(()=>r.cx=.5);$('#rcv').onclick=()=>mudar(()=>r.cy=.5);$('#rmeio').onclick=()=>mudar(()=>r.topo=Math.round((1920-r.alt)/2));
+ $('#rfil').onchange=e=>{const c=todos[e.target.value];if(c)mudar(()=>{if(e.target.value==='Original')delete r.cor;else r.cor={...c};});};}
+GP.onwheel=e=>{e.preventDefault();e.stopPropagation();const r=regiaoEm(e);if(r)mudar(()=>r.larg=+Math.max(.08,Math.min(1,r.larg*(e.deltaY<0?.97:1.03))).toFixed(4));};
+async function aplicarModelo(){const M=await (await fetch('/api/modelo')).json();
+ mudar(()=>{proj.modelo='gameplay';proj.formato='9:16';proj.regioes=M.regioes;proj.legendaY=M.legendaY;proj.legendaEstilo=M.legendaEstilo;proj.legendas=true;});}
+$('#gpsalvar').onclick=async()=>{const textos={};(proj.textos||[]).forEach(t=>{if(t.papel)textos[t.papel]={x:t.x,y:t.y,tam:t.tam};});
+ const M=await (await fetch('/api/modelo')).json();
+ await fetch('/api/modelo',{method:'POST',body:JSON.stringify({regioes:proj.regioes,legendaY:proj.legendaY,legendaEstilo:proj.legendaEstilo,textos:{...M.textos,...textos}})});
+ $('#status').textContent='padrão salvo';};
+$('#formato').onchange=e=>{if(e.target.value==='gameplay')return aplicarModelo();mudar(()=>{delete proj.modelo;proj.formato=e.target.value;});};
 // ---------- projetos: trocar / criar sem sair da página ----------
 async function listarProjetos(){const L=await (await fetch('/api/edicoes')).json();if(!L.includes(nomeEd))L.push(nomeEd);
  $('#projeto').innerHTML=L.map(n=>`<option ${n===nomeEd?'selected':''}>${n}</option>`).join('');}
 $('#projeto').onchange=e=>location.search='?nome='+encodeURIComponent(e.target.value);
-$('#novo').onclick=()=>{const n=(prompt('Nome do projeto novo (ex.: culto-domingo):')||'').trim().replace(/[^\w-]+/g,'-');
+$('#novo').onclick=()=>{const n=(prompt('Nome do projeto novo (ex.: review-teclado):')||'').trim().replace(/[^\w-]+/g,'-');
  if(n)location.search='?nome='+encodeURIComponent(n);};
 // pasta de mídia do projeto: a dos clipes já usados, senão o nome do projeto (é onde os arquivos arrastados entram)
 const pastaProj=()=>proj.pasta||(proj.clipes[0]?.arquivo.includes('/')?proj.clipes[0].arquivo.split('/')[0]:nomeEd);
@@ -690,8 +746,18 @@ addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(e.targe
  else if(e.key==='s'||e.key==='S')dividir();else if(e.key==='m'||e.key==='M')alternarMudo();
  else if(e.key==='Delete'||e.key==='Backspace')apagar();else if(e.ctrlKey&&e.key.toLowerCase()==='z'){e.preventDefault();voltarUm();}
  else if(e.ctrlKey&&e.key.toLowerCase()==='d'){e.preventDefault();duplicar();}
+ else if(String(sel).startsWith('txt:')&&proj.textos?.[+sel.slice(4)]&&e.key.startsWith('Arrow')){e.preventDefault();const t=proj.textos[+sel.slice(4)],p=e.shiftKey?.02:.003;mudar(()=>{if(e.key==='ArrowLeft')t.x=+((t.x??.5)-p).toFixed(4);if(e.key==='ArrowRight')t.x=+((t.x??.5)+p).toFixed(4);if(e.key==='ArrowUp')t.y=+((t.y??.5)-p).toFixed(4);if(e.key==='ArrowDown')t.y=+((t.y??.5)+p).toFixed(4);});}
+ else if((e.key==='ArrowUp'||e.key==='ArrowDown')&&legsAlvo().length){e.preventDefault();mudar(()=>proj.legendaY=Math.min(.95,Math.max(.15,+((proj.legendaY??.78)+(e.key==='ArrowUp'?-1:1)*(e.shiftKey?.02:.005)).toFixed(3))));}
+ else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&legsAlvo().length){e.preventDefault();moverLegs(legsAlvo(),(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?.5:e.ctrlKey?.01:.05));}
  else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){pausar();buscar(T+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?1:1/30));}});
-$('#rolagem').addEventListener('pointerdown',e=>{if(e.target.id==='rolagem'||e.target.classList.contains('trilha')){sel=null;marc.clear();desenhar();}});
+$('#rolagem').addEventListener('pointerdown',e=>{if(e.target.id==='t-legenda'&&!e.button){ // arrastar no vazio da trilha de legenda = selecionar várias (retângulo)
+  const TL=e.target,r0=TL.getBoundingClientRect(),x0=e.clientX,caixa=document.createElement('div');caixa.style.cssText='position:absolute;top:0;bottom:0;background:#4da3ff40;border:1px solid #4da3ff;pointer-events:none;z-index:15';TL.append(caixa);let mexeu=false;
+  const sels=e2=>{const a=(Math.min(x0,e2.clientX)-r0.left)/pps,f=(Math.max(x0,e2.clientX)-r0.left)/pps;return blocos.map((b,k)=>[b,k]).filter(([b])=>b[b.length-1].f>a&&b[0].i<f).map(([,k])=>'leg:'+k);};
+  const mv=e2=>{if(Math.abs(e2.clientX-x0)>3)mexeu=true;caixa.style.left=Math.min(x0,e2.clientX)-r0.left+'px';caixa.style.width=Math.abs(e2.clientX-x0)+'px';};
+  addEventListener('pointermove',mv);addEventListener('pointerup',e2=>{removeEventListener('pointermove',mv);caixa.remove();
+   if(!mexeu){sel=null;marc.clear();desenhar();return;}const ks=sels(e2);marc=new Set(ks);sel=ks.length?ks[ks.length-1]:null;desenhar();},{once:true});return;}
+ if(e.target.id==='rolagem'||e.target.classList.contains('trilha')){sel=null;marc.clear();desenhar();}});
+document.addEventListener('click',e=>{if(e.target.id==='pleg-estilo')$('#t-legenda .rotulo').onpointerdown(e);});
 $('#t-legenda .rotulo').onpointerdown=e=>{e.stopPropagation();marc=new Set(blocos.map((b,k)=>'leg:'+k));sel='legendas';desenhar();};
 $('#t-video .rotulo').onpointerdown=e=>{e.stopPropagation();marc=new Set(proj.clipes.map((c,i)=>i));sel=marc.size===1?0:null;desenhar();};
 
@@ -733,7 +799,7 @@ async function acompanhar(){const M=$('#modal');M.style.display='grid';$('#m-tit
   if(s.estado!=='gerando'){clearInterval(it);$('#m-tit').textContent=s.estado==='pronto'?'Vídeo exportado ✓':'Falhou';}},700);}
 $('#m-fechar').onclick=()=>$('#modal').style.display='none';
 
-(async()=>{listarProjetos();await carregarMidia();await sincronizar();ajustar();buscar(0);setInterval(sincronizar,2500);addEventListener('resize',desenhar);})();
+addEventListener('load',async()=>{listarProjetos();await carregarMidia();await sincronizar();ajustar();buscar(0);setInterval(sincronizar,2500);addEventListener('resize',desenhar);});
 </script>
 <script>
 // Efeitos do clipe (estilo CapCut): tudo o que a edição aplica além da cor fica visível aqui e pode ser removido com um clique.
@@ -785,5 +851,6 @@ function efeitosLigar(c){const on=(id,fn)=>$('#'+id).onchange=()=>mudar(fn);
  on('eab',()=>$('#eab').checked?c.abafado=true:delete c.abafado);on('eaf',()=>+$('#eaf').value>0?c.afo=+$('#eaf').value:delete c.afo);
  $('#elim').onclick=()=>mudar(()=>{['desfoque','abafado','afo','cor'].forEach(k=>delete c[k]);});}
 </script>
+<script src="/recursos.js"></script>
 </body>
 </html>

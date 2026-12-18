@@ -1,0 +1,13 @@
+{
+ "regioes": [
+  {"nome": "camera", "topo": 390, "alt": 430, "cx": 0.8898, "cy": 0.2023, "larg": 0.2016},
+  {"nome": "jogo", "topo": 820, "alt": 850, "cx": 0.3906, "cy": 0.5276, "larg": 0.475}
+ ],
+ "legendaY": 0.71,
+ "legendaEstilo": {"fonte": "Poppins ExtraBold", "tam": 6.1, "cor": "#7cc4ff", "borda": "contorno"},
+ "textos": {
+  "titulo": {"x": 0.5, "y": 0.142, "tam": 4.6},
+  "streamer": {"x": 0.8, "y": 0.408, "tam": 2.6},
+  "canal": {"x": 0.5, "y": 0.446, "tam": 2.2}
+ }
+}

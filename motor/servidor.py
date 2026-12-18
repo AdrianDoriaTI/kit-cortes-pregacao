@@ -15,6 +15,7 @@ PASTAS = {"video": RAIZ / "midia" / "videos", "musica": RAIZ / "midia" / "musica
           "imagem": RAIZ / "midia" / "imagens"}
 EDICOES = RAIZ / "edicoes"
 FILTROS = AQUI / "filtros.json"  # filtros de cor salvos (todos os projetos)
+MODELO = AQUI / "modelo-gameplay.json"  # posições padrão do modelo "Corte de gameplay"
 SAIDAS = RAIZ / ".cache"
 CACHE = SAIDAS
 FINAIS = RAIZ / "midia" / "videos finais"
@@ -24,8 +25,10 @@ EXT_IMG = {".jpg", ".jpeg", ".png", ".webp"}
 EXT = {"video": EXT_VIDEO, "musica": EXT_AUDIO, "imagem": EXT_IMG}
 TIPO_IMG = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
 # transições (nomes do filtro xfade); mesmo conjunto do index.html. c["trans"] = entrada do clipe
-TRANSICOES = {"fade", "fadeblack", "fadewhite", "dissolve", "wipeleft", "wiperight", "slideleft", "slideup",
-              "smoothleft", "circleopen", "circleclose", "zoomin", "hblur", "radial", "pixelize"}
+TRANSICOES = set("""fade fadeblack fadewhite dissolve wipeleft wiperight wipeup wipedown wipetl wipetr wipebl wipebr
+    slideleft slideright slideup slidedown smoothleft smoothright smoothup smoothdown coverleft coverright coverup coverdown
+    revealleft revealright revealup revealdown circlecrop rectcrop circleopen circleclose vertopen vertclose horzopen horzclose
+    diagtl diagtr diagbl diagbr hlslice hrslice vuslice vdslice hlwind hrwind vuwind vdwind radial pixelize hblur squeezeh squeezev zoomin""".split())
 APAGAO = {"fadeblack": "black", "fadewhite": "white"}
 FORMATOS = {"16:9": (1920, 1080), "9:16": (1080, 1920)}
 _info = {}
@@ -56,7 +59,7 @@ def arquivo_seguro(tipo, nome):
 
 
 def gerar_proxy(p: Path):
-    """Proxy 720p para o preview não engasgar com 4K/HEVC ."""
+    """Proxy 720p para o preview não engasgar com 4K/HEVC (mesmo caminho que o gabarito.py usa)."""
     px = CACHE / "proxy" / (hashlib.md5(str(p.resolve()).encode()).hexdigest() + ".mp4")
     px.parent.mkdir(parents=True, exist_ok=True)
     tmp = px.with_name(px.stem + ".tmp.mp4")
@@ -194,20 +197,37 @@ def arquivo_ass(proj, W, H, destino: Path):
     # borda da legenda: padrão (contorno grosso + sombra), "sombra" (só sombra suave) ou "contorno" (contorno mínimo)
     ol, sh, fundo = {"sombra": (0, pct(0.55), "&HB0000000"), "brilho": (0, pct(0.55), "&HB0000000"), "contorno": (max(1, pct(0.13)), 0, "&H80000000")}.get(
         es.get("borda"), (max(3, pct(0.55)), 2, "&H80000000"))
+    branco = bgr(es.get("txt") or "#FFFFFF")
+    traco_cor, estilo_borda = f"&H00{bgr(es.get('corb') or '#000000')}", 1
+    if es.get("borda") == "caixa":
+        estilo_borda, ol, sh, traco_cor = 3, pct(0.7), 0, f"&H00{bgr(es.get('caixa') or '#000000')}"
+    elif es.get("borda") == "nenhuma":
+        ol, sh = 0, 0
     linhas = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "", "[V4+ Styles]",
               "Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV",
-              f"Style: L,{es['fonte']},{pct(es['tam'] * escala_fonte(es['fonte']))},&H00FFFFFF,&H00000000,{fundo},1,1,{ol},{sh},2,{pct(4)},{pct(4)},{round(H * (1 - float(proj.get("legendaY", 0.78))))}",
+              f"Style: L,{es['fonte']},{pct(es['tam'] * escala_fonte(es['fonte']))},&H00{branco},{traco_cor},{traco_cor if estilo_borda == 3 else fundo},1,{estilo_borda},{ol},{sh},2,{pct(4)},{pct(4)},{round(H * (1 - float(proj.get("legendaY", 0.78))))}",
               f"Style: G,{es['fonte']},{pct(es['tam'] * escala_fonte(es['fonte']))},&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,1,1,{pct(0.5)},0,2,{pct(4)},{pct(4)},{round(H * (1 - float(proj.get("legendaY", 0.78))))}",
               f"Style: Cap,Arial,{pct(3.4)},&H20FFFFFF,&H00000000,&H78000000,1,1,0,{max(1, pct(0.2))},8,0,0,0",
               f"Style: Box,Arial,{pct(3.8)},&H00FFFFFF,&H70000000,&H70000000,1,3,{pct(1.4)},0,7,0,0,0",
               f"Style: Tit,Georgia,{pct(6.2)},&H00F2F8FF,&H00000000,&H00000000,0,1,0,0,5,0,0,0",
 
               f"Style: Sub,Segoe UI,{pct(2.3)},&H007AC2E9,&H00000000,&H00000000,1,1,0,0,5,0,0,0",
+              f"Style: T,Arial,{pct(5)},&H00FFFFFF,&H00000000,&H80000000,1,1,0,0,5,0,0,0",
+              f"Style: X,Arial,{pct(5)},&H00FFFFFF,&H00000000,&H00000000,1,3,{pct(0.9)},0,5,0,0,0",
               "", "[Events]", "Format: Layer, Start, End, Style, Text"]
     if proj.get("legendas"):
         for b in falas(proj):
             for k, w in enumerate(b):  # um evento por palavra: a falada fica em ciano
                 fim = b[k + 1]["i"] if k + 1 < len(b) else max(w["f"], b[0]["i"] + 0.3)
+                if es.get("modo") == "fixa":  # frase parada, sem destacar a palavra (vídeo sem fala)
+                    if k:
+                        continue
+                    frase = esc(" ".join(x["p"] for x in b).upper())
+                    ate = max(b[-1]["f"], w["i"] + 0.3)
+                    if es.get("borda") == "brilho":
+                        linhas.append(f"Dialogue: 0,{tc(w['i'])},{tc(ate)},G,{{\\blur{pct(1.1)}\\alpha&H8C&}}{frase}")
+                    linhas.append(f"Dialogue: 1,{tc(w['i'])},{tc(ate)},L,{frase}")
+                    continue
                 if es.get("modo") == "palavra":  # a palavra entra com um "pop" (cresce de 82% e aparece em 0,12 s)
                     pop = r"{\fscx82\fscy82\alpha&HFF&\t(0,120,\fscx100\fscy100\alpha&H00&)}"
                     txt = pop + esc(w["p"].upper())
@@ -215,12 +235,54 @@ def arquivo_ass(proj, W, H, destino: Path):
                         linhas.append(f"Dialogue: 0,{tc(w['i'])},{tc(max(fim, w['i'] + 0.05))},G,{{\\blur{pct(1.1)}}}{pop.replace('alpha&H00&', 'alpha&H8C&')}{esc(w['p'].upper())}")
                 else:
                     txt = " ".join((r"{\c&H" + cor + "&}" + esc(x["p"].upper()) + r"{\c&HFFFFFF&}") if j == k else esc(x["p"].upper())
-                                   for j, x in enumerate(b))
+                                   for j, x in enumerate(b)).replace(r"\c&HFFFFFF&", rf"\c&H{branco}&")
                 linhas.append(f"Dialogue: 1,{tc(w['i'])},{tc(max(fim, w['i'] + 0.05))},L,{txt}")
     for t in proj.get("textos", []):
         a, b, tipo = float(t["t0"]), float(t["t1"]), t.get("tipo", "capitulo")
         if tipo == "destaque":
             linhas += destaque(t, W, H, tc)
+        elif tipo == "titulo" and any(t.get(k) for k in ("fonte", "borda", "anim")):  # título da galeria de textos
+            fn, bd = t.get("fonte") or es["fonte"], t.get("borda") or es.get("borda")
+            fs = round(pct(float(t.get("tam") or 6.2)) * escala_fonte(fn))
+            X, y = round(W * float(t.get("x", .5))), round(H * float(t.get("y", .84)))
+            anim = t.get("anim") or "fade"
+            entra = {"sobe": rf"\move({X},{y + pct(3)},{X},{y},0,450)\fad(300,300)",
+                     "lado": rf"\move({X - pct(10)},{y},{X},{y},0,450)\fad(300,300)",
+                     "pop": rf"\pos({X},{y})\fscx60\fscy60\t(0,180,\fscx108\fscy108)\t(180,300,\fscx100\fscy100)\fad(100,300)",
+                     "zoom": rf"\pos({X},{y})\fscx150\fscy150\t(0,500,0.5,\fscx100\fscy100)\fad(250,300)",
+                     "desfoca": rf"\pos({X},{y})\blur20\t(0,700,\blur0)\fad(500,300)",
+                     "digita": rf"\pos({X},{y})\fad(0,300)",
+                     "nenhuma": rf"\pos({X},{y})"}.get(anim, rf"\pos({X},{y})\fad(300,300)")
+            sombra = rf"\bord0\shad{pct(0.55)}\4a&H60&"
+            traco = {"sombra": sombra, "brilho": sombra, "nenhuma": r"\bord0\shad0", "contorno": rf"\bord{max(1, pct(0.13))}\shad0",
+                     "caixa": rf"\bord{pct(0.9)}\shad0\3c&H{bgr(t.get('caixa') or '#000000')}&"}.get(bd, rf"\bord{max(3, pct(0.55))}\shad2")
+            if t.get("corb") and bd != "caixa":
+                traco += rf"\3c&H{bgr(t['corb'])}&"
+            def letras(txt, k0=[0]):
+                if anim != "digita":
+                    if t.get("pal") and not t.get("grad"):  # cor por palavra (t["pal"]) como na prévia do Studio
+                        base, k, out = bgr(t.get("cor") or "#FFFFFF"), 0, []
+                        for p in re.split(r"(\s+)", txt):
+                            o = t["pal"].get(str(k)) if p.strip() else None
+                            k += bool(p.strip())
+                            out.append(rf"{{\1c&H{bgr(o['cor'])}&}}{esc(p)}{{\1c&H{base}&}}" if o and o.get("cor") else esc(p))
+                        return "".join(out)
+                    return grad_txt(esc(txt), t["grad"]) if t.get("grad") else esc(txt)
+                out = []
+                for ch in txt:
+                    if ch == "\n":
+                        out.append(r"\N"); continue
+                    d = k0[0] * 60; k0[0] += 1
+                    out.append(rf"{{\alpha&HFF&\t({d},{d + 1},\alpha&H00&)}}" + esc(ch))
+                return "".join(out)
+            letras.__defaults__[0][0] = 0
+            txt = letras(t["texto"].upper()) + (rf"\N{{\fs{round(fs * .5)}}}" + esc(t["sub"].upper()) if t.get("sub") else "")
+            comum = rf"\an5{entra}\fn{fn}\fs{fs}"
+            if bd == "brilho":
+                halo = bgr(t.get("corb") or "#FFFFFF")
+                linhas.append(f"Dialogue: 1,{tc(a)},{tc(b)},G,{{{comum}\\1c&H{halo}&\\3c&H{halo}&\\blur{pct(1.1)}\\alpha&H8C&}}{esc(t['texto'].upper())}")
+            estilo = "X" if bd == "caixa" else "T"
+            linhas.append(f"Dialogue: 2,{tc(a)},{tc(b)},{estilo},{{{comum}\\1c&H{bgr(t.get('cor') or '#FFFFFF')}&{traco}}}{txt}")
         elif tipo == "titulo":
             # título editorial: frase em serifa itálica leve (Constantia), halo suave em vez de contorno, selo dourado fino
             # (filete + legenda em caixa alta espaçada) que entra um instante depois. y = centro do bloco (0..1).
@@ -229,7 +291,7 @@ def arquivo_ass(proj, W, H, destino: Path):
             ent = rf"\alpha&HFF&\blur14\fscx104\fscy104\move({X},{y + 22},{X},{y},0,1100)\t(0,1000,0.5,\alpha&H00&\blur0\fscx100\fscy100)"
             sai = rf"\t({max(ms - 700, 1100)},{ms},\alpha&HFF&\blur12)"
             halo = rf"\1c&H000000&\alpha&H88&\blur{pct(1.1)}\bord{pct(0.9)}\3c&H000000&\move({X},{y + 22},{X},{y},0,1100)\t(0,1000,0.5,\alpha&H88&)" + sai
-            reto = t.get("reto")  # texto reto em Poppins 
+            reto = t.get("reto")  # texto reto em Poppins (rótulos e título do modelo de gameplay)
             if reto:
                 t = {**t, "pal": {str(k): {"fonte": "Poppins ExtraBold", **(t.get("pal") or {}).get(str(k), {})} for k in range(len(t["texto"].split()))}}
                 tam *= escala_fonte("Poppins ExtraBold")
@@ -248,8 +310,15 @@ def arquivo_ass(proj, W, H, destino: Path):
                     else:
                         out.append(esc(p))
                 return "".join(out)
-            linhas.append(rf"Dialogue: 1,{tc(a)},{tc(b)},Tit,{{\an5\i{ital}\fs{pct(tam)}{halo}}}{vestido(False)}")
-            linhas.append(rf"Dialogue: 2,{tc(a)},{tc(b)},Tit,{{\an5\i{ital}\fs{pct(tam)}\bord0{ent}{sai}}}{vestido(True)}")
+            # o libass abre as linhas na altura da fonte (Poppins: bem larga); a prévia usa 1,15 do quadratim.
+            # Por isso cada linha do título reto é um evento próprio, na mesma entrelinha da prévia.
+            passo = pct(float(t.get("tam") or 6.2)) * 1.15
+            partes = list(zip(vestido(False).split(r"\N"), vestido(True).split(r"\N"))) if reto else [(vestido(False), vestido(True))]
+            for j, (sombra, frente) in enumerate(partes):
+                yj = round(y + (j - (len(partes) - 1) / 2) * passo)
+                mov = lambda txt: txt.replace(f"({X},{y + 22},{X},{y},", f"({X},{yj + 22},{X},{yj},")
+                linhas.append(rf"Dialogue: 1,{tc(a)},{tc(b)},Tit,{{\an5\i{ital}\fs{pct(tam)}{mov(halo)}}}{sombra}")
+                linhas.append(rf"Dialogue: 2,{tc(a)},{tc(b)},Tit,{{\an5\i{ital}\fs{pct(tam)}\bord0{mov(ent)}{sai}}}{frente}")
             if t.get("sub"):
                 c = bgr((t.get("grad") or [t.get("cor") or "#F08A4B"])[0])
                 ry = round(y + hp / 2 + H * 0.030); sy = ry + round(H * 0.034)
@@ -267,12 +336,55 @@ def arquivo_ass(proj, W, H, destino: Path):
 
 
 def cor(c):
-    """Filtro de cor do clipe (brilho/contraste/saturação), mesmo campo `cor` do index.html."""
+    """Filtro de cor, mesmo campo `cor` do editor: b/c/s (eq), h (matiz em graus), t (temperatura -1..1),
+    m (matriz 3x3 de cores) e v (vinheta 0..1)."""
     k = c.get("cor")
-    return f",eq=brightness={float(k['b']):.3f}:contrast={float(k['c']):.3f}:saturation={float(k['s']):.3f}" if k else ""
+    if not k:
+        return ""
+    f = f",eq=brightness={float(k.get('b', 0)):.3f}:contrast={float(k.get('c', 1)):.3f}:saturation={float(k.get('s', 1)):.3f}"
+    if k.get("h"):
+        f += f",hue=h={float(k['h']):.1f}"
+    m, t = k.get("m"), float(k.get("t") or 0)
+    if m or t:
+        m = [float(x) for x in (m or (1, 0, 0, 0, 1, 0, 0, 0, 1))]
+        ganho = (1 + .18 * t, 1, 1 - .18 * t)
+        nomes = ("rr", "rg", "rb", "gr", "gg", "gb", "br", "bg", "bb")
+        f += ",format=gbrp,colorchannelmixer=" + ":".join(f"{n}={max(-2, min(2, v * ganho[i // 3])):.3f}" for i, (n, v) in enumerate(zip(nomes, m)))
+    if k.get("v"):
+        f += f",vignette=a={.25 + .55 * float(k['v']):.3f}"
+    return f
 
 
-def camera_filtro(c, W, H, p, fps):
+def efeito_fx(nome, W):
+    """Efeitos de imagem da galeria (campo `fx`); todos aceitam enable=, para valer só num trecho."""
+    px = lambda v: max(2, round(v * W / 1920))
+    return {"vinheta": "vignette=a=0.75", "granulado": "noise=alls=14:allf=t", "nitidez": "unsharp=5:5:1.2:5:5:0",
+            "espelho": "hflip", "negativo": "negate", "pixel": f"pixelize=w={px(18)}:h={px(18)}",
+            "glitch": f"rgbashift=rh=-{px(7)}:bh={px(7)}:edge=smear"}.get(nome)
+
+
+def gameplay_filtro(regioes, W, H, p, i, vel):
+    """Modelo "Corte de gameplay": cada região recorta um pedaço do vídeo (centro cx,cy e largura larg, em fração da origem)
+    e o coloca no quadro 9:16 em `topo`, com altura `alt` (px num quadro 1080x1920). Mesma conta do index.html."""
+    d, k, n = info(p), W / 1080, len(regioes)
+    f = [f"setpts=(PTS-STARTPTS)/{vel},split={n + 1}[gf{i}]" + "".join(f"[gr{i}_{j}]" for j in range(n)),
+         f"[gf{i}]scale={W}:{H},drawbox=color=black:t=fill[gb{i}_0]"]
+    for j, r in enumerate(regioes):
+        alt = round(float(r["alt"]) * k / 2) * 2
+        cw = min(float(r["larg"]) * d["w"], d["w"])
+        ch = cw * float(r["alt"]) / 1080
+        if ch > d["h"]:
+            cw, ch = cw * d["h"] / ch, d["h"]
+        x = max(0, min(d["w"] - cw, float(r["cx"]) * d["w"] - cw / 2))
+        y = max(0, min(d["h"] - ch, float(r["cy"]) * d["h"] - ch / 2))
+        f.append(f"[gr{i}_{j}]crop={int(cw)}:{int(ch)}:{x:.0f}:{y:.0f},scale={W}:{alt}:flags=lanczos{cor(r)}[gc{i}_{j}]")
+    for j, r in enumerate(regioes):
+        fim = f"[gb{i}_{j + 1}]" if j + 1 < n else ""  # o último fica aberto: os filtros seguintes continuam dele
+        f.append(f"[gb{i}_{j}][gc{i}_{j}]overlay=0:{round(float(r['topo']) * k)}{fim}")
+    return ";".join(f)
+
+
+def camera_filtro(c, W, H, p, fps, gpu=False):
     """Recorte que preenche o quadro, acompanha a pessoa e dá zoom, sem tremer: `perspective` interpola em subpixel
     (crop/zoompan arredondam para pixel inteiro). c["camera"] = [[seg. do original, centro x 0..1],...] (linear entre pontos),
     c["camzoom"] = zoom (1 = altura inteira), c["camy"] = centro vertical 0..1."""
@@ -300,6 +412,12 @@ def camera_filtro(c, W, H, p, fps):
     x0 = f"max(0\\,min({sw - jan:.2f}\\,({ex})*{sw:.2f}-{jan / 2:.2f}))"
     y0 = max(0.0, min(H - H / Z, cy * H - H / (2 * Z)))
     x1, y1 = f"({x0}+{sw / Z:.2f})", f"{y0 + H / Z:.2f}"
+    if gpu:  # placa de vídeo (Vulkan/libplacebo): recorte em subpixel com a mesma curva, escala lanczos, sem tocar o processador
+        k = d["h"] / H  # px do quadro escalado -> px do original
+        e = ex.replace("T-", "t-")
+        cx = f"max(0\\,min({sw - jan:.2f}\\,({e})*{sw:.2f}-{jan / 2:.2f}))*{k:.6f}"
+        return (f"hwdownload,format=nv12,fps={fps},setpts=PTS-STARTPTS,libplacebo=w={W}:h={H}:crop_x='{cx}':crop_y={y0 * k:.3f}:"
+                f"crop_w={jan * k:.3f}:crop_h={H / Z * k:.3f}:upscaler=lanczos:downscaler=lanczos:format=yuv420p")
     ex_t = f"in/{fps}"  # perspective não tem `t`: tempo = número do quadro / fps (o filtro fps vem antes)
     return (f"fps={fps},scale=-2:{H}:flags=lanczos,perspective=x0='{x0}':y0='{y0:.2f}':x1='{x1}':y1='{y0:.2f}':x2='{x0}':y2='{y1}':x3='{x1}':y3='{y1}'"
             f":sense=source:eval=frame:interpolation=cubic,crop={W}:{H}:0:0").replace("T-", ex_t + "-")
@@ -354,17 +472,35 @@ def comando_render(proj, saida: Path):
         if prox and prox[0] in APAGAO:
             fades += f",fade=t=out:st={max(0, dur - prox[1] / 2):.3f}:d={prox[1] / 2:.3f}:color={APAGAO[prox[0]]}"
         ler = fim - ini + sobra * vel
+        # clipe só com enquadramento de câmera (sem zoom animado, cor, efeito, desfoque nem velocidade): decodifica e recorta/escala na placa
+        gpu_ok = bool(c.get("camera")) and not img and not c.get("zoom") and not c.get("desfoque") and not c.get("fx") \
+            and not cor(c) and vel == 1 and proj.get("modelo") != "gameplay" and float(c.get("camzoom") or 1) >= 1
         cmd += (["-loop", "1", "-framerate", str(fps), "-t", f"{ler:.3f}", "-i", str(p)] if img else
-                ["-hwaccel", "cuda", "-ss", f"{ini:.3f}", "-t", f"{ler:.3f}", "-i", str(p)])
+                ["-hwaccel", "cuda", *(["-hwaccel_output_format", "cuda"] if gpu_ok else []), "-threads", "1", "-ss", f"{ini:.3f}", "-t", f"{ler:.3f}", "-i", str(p)])
         m = 2 if c.get("zoom") else 1  # zoom feito no dobro da resolução para não perder nitidez
-        if not c.get("camera") and not img and (proj.get("formato") == "9:16" or float(c.get("camzoom") or 1) > 1):  # vertical sempre preenche o quadro (sem faixas pretas)
+        zc = float(c.get("camzoom") or 1)
+        if not c.get("camera") and not img and zc >= 1 and (proj.get("formato") == "9:16" or zc > 1):  # vertical sempre preenche o quadro (sem faixas pretas)
             c = {**c, "camera": [[c["ini"], .5]]}
-        if c.get("camera") and not img:  # recorte que preenche o quadro e acompanha a pessoa
-            ajuste = f"{camera_filtro(c, W * m, H * m, p, fps)},setpts=(PTS-STARTPTS)/{vel}"
+        if proj.get("modelo") == "gameplay" and not img:
+            ajuste = gameplay_filtro(proj["regioes"], W * m, H * m, p, i, vel)
+        elif zc < 1 and not img:  # vídeo afastado: encolhe, recorta o que passar do quadro e posiciona com camx/camy (fundo preto)
+            d = info(p)
+            cx = float(c["camera"][0][1]) if c.get("camera") else .5
+            cyy = float(c.get("camy") if c.get("camy") is not None else .5)
+            sw_, sh_ = int(W * m * 0 + H * m * zc * d["w"] / d["h"]) // 2 * 2, int(H * m * zc) // 2 * 2
+            cw, ch = min(sw_, W * m), min(sh_, H * m)
+            ox = max(0, int((sw_ - cw) * cx)) if sw_ > W * m else 0
+            oy = max(0, int((sh_ - ch) * cyy)) if sh_ > H * m else 0
+            px = int((W * m - cw) * cx) if sw_ <= W * m else 0
+            py = int((H * m - ch) * cyy) if sh_ <= H * m else 0
+            ajuste = (f"setpts=(PTS-STARTPTS)/{vel},scale={sw_}:{sh_}:flags=lanczos,crop={cw}:{ch}:{ox}:{oy},"
+                      f"pad={W * m}:{H * m}:{px}:{py}")
+        elif c.get("camera") and not img:  # recorte que preenche o quadro e acompanha a pessoa
+            ajuste = f"{camera_filtro(c, W * m, H * m, p, fps, gpu=gpu_ok)},setpts=(PTS-STARTPTS)/{vel}"
         else:
             ajuste = (f"setpts=(PTS-STARTPTS)/{vel},scale={W * m}:{H * m}:force_original_aspect_ratio=decrease:flags=lanczos,"
                       f"pad={W * m}:{H * m}:(ow-iw)/2:(oh-ih)/2")
-        filtros.append(f"[{i}:v]{ajuste},fps={fps},setsar=1{zoom(c, W, H, fps, dur)},scale={W}:{H}:flags=lanczos{cor(c)},format=yuv420p,"
+        filtros.append(f"[{i}:v]{ajuste},fps={fps},setsar=1{zoom(c, W, H, fps, dur)},scale={W}:{H}:flags=lanczos{cor(c)}{',' + efeito_fx(c['fx'], W) if efeito_fx(c.get('fx'), W) else ''},format=yuv420p,"
                        f"tpad=stop_mode=clone:stop_duration={sobra + 1:.3f},trim=end_frame={quadros + round(sobra * fps)},"
                        f"fps={fps},settb=AVTB{fades}[v{i}{'r' if c.get('desfoque') else ''}]")
         if c.get("desfoque"):  # cópia desfocada que aparece por cima da nítida em `rampa` segundos
@@ -397,6 +533,9 @@ def comando_render(proj, saida: Path):
             imagem.append(cor(e)[1:] + quando)
         if e.get("desfoque"):
             imagem.append(f"gblur=sigma={float(e['desfoque'].get('px', 20)) * W / 1080:.1f}{quando}")
+        if e.get("fx") and efeito_fx(e["fx"], W):
+            f = efeito_fx(e["fx"], W)
+            imagem.append(f + (quando if "=" in f else "=" + quando[1:]))  # hflip/negate não têm outras opções
         if e.get("abafado"):
             som.append("lowpass=f=650" + quando)
     if imagem:
@@ -433,7 +572,7 @@ def comando_render(proj, saida: Path):
     (CACHE / "grafo.txt").write_text(";\n".join(filtros), "utf-8")  # grafo grande (câmera suave): em arquivo, não na linha de comando
     cmd += ["-/filter_complex", "grafo.txt", "-map", "[v]", "-map", "[a]", "-c:v", "h264_nvenc", "-preset", "p5", "-rc", "vbr", "-pix_fmt", "yuv420p",  # placa de vídeo (NVENC)
            
-            *(["-b:v", f"{int(proj['mbps'])}M", "-maxrate", f"{int(proj['mbps'] * 1.5)}M", "-bufsize", f"{int(proj['mbps'] * 2)}M"]
+            *(["-b:v", f"{int(proj['mbps'])}M", "-maxrate", f"{float(proj.get('teto') or proj['mbps'] * 1.5):g}M", "-bufsize", f"{float(proj.get('teto') or proj['mbps']) * (1 if proj.get('teto') else 2):g}M"]  # teto: opcional, taxa final colada no alvo
               if proj.get("mbps") else ["-cq", "20", "-b:v", "0"]), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(saida)]
     return cmd, total
 
@@ -449,7 +588,7 @@ def renderizar(nome, op):
     try:
         proj = json.loads((EDICOES / f"{nome}.json").read_text("utf-8"))
         # opções da janela de exportar valem só para esta exportação, não alteram a edição
-        proj.update({k: op[k] for k in ("qualidade", "fps", "mbps") if op.get(k)})
+        proj.update({k: op[k] for k in ("qualidade", "fps", "mbps", "teto") if op.get(k)})
         destino = Path(op.get("pasta") or destino_padrao(nome))
         destino.mkdir(parents=True, exist_ok=True)
         base = "".join(c for c in (op.get("arquivo") or nome) if c not in '\\/:*?"<>|').strip() or nome
@@ -534,12 +673,17 @@ class H(BaseHTTPRequestHandler):
             return self.enviar(render)
         if u.path.startswith("/fontes/") and (AQUI / "fontes" / Path(u.path).name).is_file():
             return self.enviar((AQUI / "fontes" / Path(u.path).name).read_bytes(), "font/ttf")
+        if u.path in ("/recursos.js", "/estilo.css"):
+            tipo = "text/javascript" if u.path.endswith(".js") else "text/css"
+            return self.enviar((AQUI / u.path[1:]).read_bytes(), tipo + "; charset=utf-8")
         if u.path == "/icone.png":
             return self.arquivo(AQUI / "icone.png", "image/png")
         if u.path == "/api/destino":
             return self.enviar({"pasta": str(destino_padrao(nome_edicao(q.get("nome"))))})
         if u.path == "/api/filtros":  # filtros de cor salvos pelo usuário, valem para todos os projetos
             return self.enviar(json.loads(FILTROS.read_text("utf-8")) if FILTROS.exists() else {})
+        if u.path == "/api/modelo":
+            return self.enviar(json.loads(MODELO.read_text("utf-8")))
         if u.path == "/api/edicoes":
             return self.enviar(sorted(p.stem for p in EDICOES.glob("*.json")))
         if u.path.startswith("/midia/"):
@@ -549,9 +693,10 @@ class H(BaseHTTPRequestHandler):
                 return self.enviar({"erro": "não encontrado"}, cod=404)
             if tipo == "imagem":
                 return self.arquivo(p, TIPO_IMG.get(p.suffix.lower(), "application/octet-stream"))
-            # preview usa o proxy 720p quando existe; a exportação usa sempre o original
+            # preview usa o proxy 720p (feito pelo gabarito.py) quando existe; a exportação usa sempre o original
             px = CACHE / "proxy" / (hashlib.md5(str(p.resolve()).encode()).hexdigest() + ".mp4")
-            return self.arquivo(px if px.exists() else p, "video/mp4" if p.suffix.lower() in EXT_VIDEO else "audio/mpeg")
+            return self.arquivo(px if px.exists() and px.stat().st_mtime >= p.stat().st_mtime else p,  # proxy velho (arquivo trocado depois) não vale
+                                 "video/mp4" if p.suffix.lower() in EXT_VIDEO else "audio/mpeg")
         if u.path == "/api/miniatura":
             p = arquivo_seguro("video", q.get("arquivo")) or arquivo_seguro("imagem", q.get("arquivo"))
             if not p:
@@ -610,6 +755,11 @@ class H(BaseHTTPRequestHandler):
             assert isinstance(dados, dict) and all({"b", "c", "s"} <= set(v) and all(isinstance(v[x], (int, float)) for x in "bcs") for v in dados.values())
             FILTROS.write_text(json.dumps(dados, ensure_ascii=False, indent=1), "utf-8")
             return self.enviar({"ok": True})
+        if u.path == "/api/modelo":
+            dados = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+            assert isinstance(dados.get("regioes"), list) and dados["regioes"]
+            MODELO.write_text(json.dumps(dados, ensure_ascii=False, indent=1), "utf-8")
+            return self.enviar({"ok": True})
         if u.path == "/api/upload":  # arquivo arrastado para o editor: vai para midia/<tipo>/<pasta do projeto>/
             ext = Path(q.get("arquivo", "")).suffix.lower()
             tipo = next((t for t, e in EXT.items() if ext in e), None)
@@ -641,7 +791,21 @@ class H(BaseHTTPRequestHandler):
         self.enviar({"erro": "rota desconhecida"}, cod=404)
 
 
+def limitar_cpu():
+    # mesmo teto de ferramentas/limite-cpu.mjs: metade das threads e prioridade abaixo do normal (o FFmpeg herda)
+    n = int(os.environ.get("LIMITE_CPU", (os.cpu_count() or 2) // 2))
+    if os.name != "nt" or not n:
+        return
+    import ctypes
+    k = ctypes.windll.kernel32
+    k.GetCurrentProcess.restype = ctypes.c_void_p
+    eu = ctypes.c_void_p(k.GetCurrentProcess())
+    k.SetPriorityClass(eu, 0x4000)
+    k.SetProcessAffinityMask(eu, ctypes.c_size_t((1 << n) - 1))
+
+
 if __name__ == "__main__":
+    limitar_cpu()
     porta = int(sys.argv[1]) if len(sys.argv) > 1 else 3010
     print(f"Editor em http://localhost:{porta}")
     ThreadingHTTPServer(("127.0.0.1", porta), H).serve_forever()

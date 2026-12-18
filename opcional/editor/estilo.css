@@ -1,0 +1,64 @@
+/* visual do editor (carregado depois do CSS do index.html) */
+:root{--bg:#0e0e11;--painel:#161619;--painel2:#222227;--linha:#2b2b31;--txt:#ececf0;--sub:#94949e}
+#meio{grid-template-columns:var(--esq,25%) 6px minmax(0,1fr) 6px var(--dir,22%)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{border:0;background:#3a3a43}
+header{height:44px}button{border-radius:8px;border-color:transparent;transition:background .12s,border-color .12s}button:hover{border-color:#4a4a55;background:#2a2a31}
+button.primario:hover{background:var(--acento2);border-color:transparent}
+.largo{width:100%;grid-column:1/-1;margin-bottom:2px}
+
+/* barra de ícones */
+#rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:6px;border-bottom:1px solid var(--linha);flex:none}
+#rail button{min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 5px;background:none;border:0;color:var(--sub);font-size:10.5px;box-shadow:none}
+#rail button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#rail button:hover{color:var(--txt);background:var(--painel2)}#rail button.on{color:var(--acento);background:#22d3c51a}
+
+/* galerias */
+.lista.galeria,.grade{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.grade{display:grid;margin-bottom:6px}
+.galeria h4{grid-column:1/-1;margin:10px 0 0;font-size:11px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.08em}
+.galeria>.dica,.galeria>.chips,.galeria>.chave-liga{grid-column:1/-1;margin:0}
+.cartao{display:flex;flex-direction:column;gap:5px;padding:0;background:none;border:0;min-width:0}.cartao:hover{background:none}
+.cartao .amostra{width:100%;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#24242a;outline:2px solid transparent;outline-offset:-2px;display:grid;place-items:center;container-type:inline-size;position:relative}
+.cartao .amostra>canvas,.cartao .mini,.cartao .mini img{width:100%;height:100%;object-fit:cover;display:block}
+.cartao .mini{position:absolute;inset:0;overflow:hidden}
+.cartao:hover .amostra{outline-color:#6a6a76}.cartao.on .amostra{outline-color:var(--acento)}
+.cartao span{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;width:100%;display:block}
+.cartao.on>span,.cartao:hover>span{color:var(--txt)}
+.cartao .amostra-txt{font-size:13cqw;font-weight:900;text-transform:uppercase;white-space:nowrap;line-height:1.3;width:100%;text-align:center}
+.cartao .amostra-txt span{display:inline;font-size:inherit;color:inherit;width:auto;overflow:visible}
+
+/* efeitos na prévia */
+.vin,.grao{position:absolute;inset:0;pointer-events:none}.vin{opacity:0;background:radial-gradient(ellipse at center,transparent 45%,#000 115%)}.grao{display:none;mix-blend-mode:overlay;opacity:.7}
+.camada .vin,.camada .grao{z-index:1}
+#tgl{position:absolute;inset:0;width:100%;height:100%;z-index:3;display:none;pointer-events:none}
+.txt.titulo em{font-style:normal;animation:t-fade .05s both}
+@keyframes t-fade{from{opacity:0}}@keyframes t-sobe{from{opacity:0;translate:0 .7em}}@keyframes t-lado{from{opacity:0;translate:-18cqw 0}}
+@keyframes t-pop{0%{opacity:0;scale:.6}65%{scale:1.08}}@keyframes t-zoom{from{opacity:0;scale:1.5}}@keyframes t-desfoca{from{opacity:0;filter:blur(1cqw)}}
+
+/* painel da direita */
+#props .corpo{padding:10px}
+#props section{background:var(--painel2);border-radius:10px;padding:0 12px 12px;margin-bottom:10px}
+#props section>h3{margin:0 -12px 10px;padding:11px 12px;font-size:12.5px;cursor:pointer;display:flex;align-items:center;gap:6px;margin-top:0!important}
+#props section>h3::after{content:'⌄';margin-left:auto;color:var(--sub);font-size:14px}
+#props section.fechada{padding-bottom:0}#props section.fechada>:not(h3){display:none}#props section.fechada>h3{margin-bottom:0}#props section.fechada>h3::after{content:'›'}
+#props section :where(select,textarea,input:not([type=range],[type=checkbox],[type=color]),button:not(.cartao,.cores button)){background-color:#2e2e35}
+#props section>*:last-child{margin-bottom:0}
+.campo{margin-bottom:12px}.campo label{font-size:11.5px}.campo label b{float:right;color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}
+textarea,#tsub,#tx{width:100%}#tx{min-height:60px;resize:vertical}
+
+input[type=range]{-webkit-appearance:none;appearance:none;background:none;height:18px;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--acento) var(--p),#45454f var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-4.5px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #000a;cursor:pointer}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chips button{padding:5px 10px;font-size:11.5px;border:1px solid var(--linha);background:#2a2a31}
+.chips button.on{border-color:var(--acento);color:var(--acento);background:#22d3c51a}
+.cores{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cores button{width:22px;height:22px;border-radius:50%;padding:0;border:1px solid #fff3}.cores button:hover{filter:brightness(1.15)}
+.cores button.on{box-shadow:0 0 0 2px var(--painel2),0 0 0 4px var(--acento)}
+.cores input[type=color]{width:30px;height:24px;padding:1px}
+.chave-liga{display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer}
+.chave-liga input,#props .campo input[type=checkbox]{-webkit-appearance:none;appearance:none;width:30px;height:17px;border-radius:9px;background:#4a4a54;position:relative;cursor:pointer;vertical-align:middle;flex:none;margin:0 6px 0 0}
+.chave-liga input::after,#props .campo input[type=checkbox]::after{content:'';position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:left .15s}
+.chave-liga input:checked,#props .campo input[type=checkbox]:checked{background:var(--acento)}.chave-liga input:checked::after,#props .campo input[type=checkbox]:checked::after{left:15px}
+.item{border-radius:10px}

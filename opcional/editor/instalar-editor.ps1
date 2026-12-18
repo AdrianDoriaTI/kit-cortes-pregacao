@@ -7,6 +7,7 @@ $utf8 = New-Object Text.UTF8Encoding $false
 
 $html = [IO.File]::ReadAllText("$aqui\index.html", $utf8).Replace('{NOME_DO_APP}', $Nome)
 [IO.File]::WriteAllText("$motor\index.html", $html, $utf8)
+foreach ($f in 'recursos.js','estilo.css','modelo-gameplay.json') { Copy-Item "$aqui\$f" "$motor\$f" -Force }
 $vbs = [IO.File]::ReadAllText("$aqui\abrir.vbs.modelo", $utf8).Replace('{NOME}', $Nome)
 [IO.File]::WriteAllText("$motor\abrir.vbs", $vbs, [Text.Encoding]::Unicode)
 
